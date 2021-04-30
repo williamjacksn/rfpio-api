@@ -44,7 +44,7 @@ Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/ext/v1/users?limit=25
+GET https://app.rfpio.com/rfpserver/ext/v1/users?limit=5
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -62,3 +62,5 @@ Content-Type: application/json
 }
 
 ###
+
+GET https://app.rfpio.com/rfpserver/ext/rfpioswagger.json?tags=User
