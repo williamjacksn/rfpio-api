@@ -10,6 +10,7 @@ from typing import Dict
 
 log = logging.getLogger('rfpio_api.get_projects')
 
+
 class Database(fort.PostgresDatabase):
     def add_record(self, params):
         sql = '''
