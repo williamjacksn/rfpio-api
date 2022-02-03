@@ -1,14 +1,15 @@
 import apscheduler.schedulers.blocking
 import datetime
 import fort
-import logging
+import notch
 import os
 import requests
+import signal
 import sys
 
 from typing import Dict
 
-log = logging.getLogger('rfpio_api.get_projects')
+log = notch.make_log('rfpio_api.get_projects')
 
 
 class Database(fort.PostgresDatabase):
@@ -151,6 +152,7 @@ def get_users(token) -> Dict:
 
 
 def main_job():
+    log.info('Running the main job')
     token = os.getenv('RFPIO_TOKEN')
     user_list = get_users(token)
     projects = get_projects(token)
@@ -159,20 +161,23 @@ def main_job():
 
 
 def main():
-    log_format = os.getenv('LOG_FORMAT', '%(levelname)s [%(name)s] %(message)s')
-    log_level = os.getenv('LOG_LEVEL', 'INFO')
-    logging.basicConfig(format=log_format, level='DEBUG', stream=sys.stdout)
-    version = os.getenv('APP_VERSION', 'unknown')
-    log.debug(f'rfpio_api.get_projects {version}')
-    if not log_level == 'DEBUG':
-        log.debug(f'Setting log level to {log_level}')
-    logging.getLogger().setLevel(log_level)
+    repeat = os.getenv('REPEAT', 'false').lower() in ('1', 'on', 'true', 'yes')
+    if repeat:
+        repeat_interval_minutes = int(os.getenv('REPEAT_INTERVAL_MINUTES', '15'))
+        log.info(f'This job will repeat every {repeat_interval_minutes} minutes')
+        log.info('Change this value by setting the REPEAT_INTERVAL_MINUTES environment variable')
+        scheduler = apscheduler.schedulers.blocking.BlockingScheduler()
+        scheduler.add_job(main_job, 'interval', minutes=repeat_interval_minutes)
+        scheduler.add_job(main_job)
+        scheduler.start()
+    else:
+        main_job()
 
-    scheduler = apscheduler.schedulers.blocking.BlockingScheduler()
-    scheduler.add_job(main_job, 'interval', minutes=int(os.getenv('SYNC_INTERVAL', '60')))
-    scheduler.add_job(main_job)
-    scheduler.start()
+
+def handle_sigterm(_signal, _frame):
+    sys.exit()
 
 
 if __name__ == '__main__':
+    signal.signal(signal.SIGTERM, handle_sigterm)
     main()
