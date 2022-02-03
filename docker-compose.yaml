@@ -1,4 +1,9 @@
 services:
-  rfpio-api:
+  shell:
+    entrypoint:
+      - /bin/sh
     image: ghcr.io/informatica-na-presales-ops/rfpio-api
     init: true
+    volumes:
+      - ./:/home/python/rfpio-api
+    working_dir: /home/python/rfpio-api
