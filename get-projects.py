@@ -1,4 +1,5 @@
 import apscheduler.schedulers.blocking
+import datetime
 import fort
 import logging
 import os
@@ -18,7 +19,8 @@ class Database(fort.PostgresDatabase):
                 project_owner, additional_primary_contacts, num_of_people, requester_email, signed_nda, region,
                 sf_account_id, sf_opportunity_id, software_location, test_project_field, education_services_needed,
                 list_of_products, ips_or_services_needed, num_sections, num_questions, num_not_answered,
-                num_answer_library_used, num_manual, archived_date, project_owner_name, internal_id, company_id
+                num_answer_library_used, num_manual, archived_date, project_owner_name, internal_id, company_id,
+                sections_in_scope, created_at
             ) values (
                 %(project_id)s, %(project_name)s, %(client_name)s, %(status)s, %(project_type)s, %(stage)s,
                 %(stage_comments)s, %(sf_opportunity_stage)s, %(project_value)s, %(created_date)s, %(due_date)s,
@@ -27,7 +29,7 @@ class Database(fort.PostgresDatabase):
                 %(sf_opportunity_id)s, %(software_location)s, %(test_project_field)s, %(education_services_needed)s,
                 %(list_of_products)s, %(ips_or_services_needed)s, %(num_sections)s, %(num_questions)s,
                 %(num_not_answered)s, %(num_answer_library_used)s, %(num_manual)s, %(archived_date)s,
-                %(project_owner_name)s, %(internal_id)s, %(company_id)s
+                %(project_owner_name)s, %(internal_id)s, %(company_id)s, %(sections_in_scope)s, %(created_at)s
             ) on conflict (project_id) do update set
                 project_name = %(project_name)s, client_name = %(client_name)s, status = %(status)s,
                 project_type = %(project_type)s, stage = %(stage)s, stage_comments = %(stage_comments)s,
@@ -43,7 +45,8 @@ class Database(fort.PostgresDatabase):
                 num_questions = %(num_questions)s, num_not_answered = %(num_not_answered)s,
                 num_answer_library_used = %(num_answer_library_used)s, num_manual = %(num_manual)s,
                 archived_date = %(archived_date)s, project_owner_name = %(project_owner_name)s,
-                internal_id = %(internal_id)s, company_id = %(company_id)s
+                internal_id = %(internal_id)s, company_id = %(company_id)s, sections_in_scope = %(sections_in_scope)s,
+                created_at = %(created_at)s
         '''
         self.u(sql, params)
 
@@ -56,6 +59,8 @@ def save_projects(projects, user_list=None):
         p_products = p.get('customFields', {}).get('listofproducts', [])
         if not isinstance(p_products, list):
             p_products = [p_products]
+        created_at_aware = datetime.datetime.strptime(p.get('createdDate', ''), '%Y-%m-%d %H:%M:%S %z')
+        created_at = created_at_aware.astimezone(datetime.timezone.utc)
         pd = {
             'project_id': p.get('customFields', {}).get('project_id'),
             'project_name': p.get('name'),
@@ -67,6 +72,7 @@ def save_projects(projects, user_list=None):
             'sf_opportunity_stage': ', '.join(p.get('category', [])),
             'project_value': p.get('dealSize', 0),
             'created_date': p.get('createdDate', '')[:10],
+            'created_at': created_at,
             'due_date': p.get('dueDate', '')[:10],
             'completed_date': p.get('respondedDate', '')[:10],
             'last_updated_date': p.get('lastUpdateTs', '')[:10],
@@ -91,7 +97,8 @@ def save_projects(projects, user_list=None):
             'num_answer_library_used': p.get('totalAnsweredUsingAL', 0),
             'num_manual': p.get('totalAnsweredCount', 0) - p.get('totalAnsweredUsingAL', 0),
             'internal_id': p.get('id'),
-            'company_id': p.get('companyId')
+            'company_id': p.get('companyId'),
+            'sections_in_scope': p.get('customFields', {}).get('projectdescription')
         }
         if pd.get('archived_date') == '':
             pd.update({'archived_date': None})
