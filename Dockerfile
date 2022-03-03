@@ -12,7 +12,7 @@ RUN /home/python/venv/bin/pip install --no-cache-dir --requirement /home/python/
 COPY --chown=python:python get-projects.py /home/python/rfpio-api/get-projects.py
 COPY --chown=python:python get-answers.py /home/python/rfpio-api/get-answers.py
 
-ENV APP_VERSION="2022.1" \
+ENV APP_VERSION="2022.2" \
     PATH="/home/python/venv/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE="1" \
     PYTHONUNBUFFERED="1" \
