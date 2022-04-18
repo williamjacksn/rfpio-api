@@ -7,8 +7,6 @@ import requests
 import signal
 import sys
 
-from typing import Dict
-
 log = notch.make_log('rfpio_api.get_projects')
 
 
@@ -136,7 +134,7 @@ def get_projects(token):
     return projects
 
 
-def get_users(token) -> Dict:
+def get_users(token) -> dict:
     users = {}
     s = requests.Session()
     users_url = 'https://app.rfpio.com/rfpserver/load/user-load-details'
