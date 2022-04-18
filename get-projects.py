@@ -1,8 +1,8 @@
 import apscheduler.schedulers.blocking
 import datetime
-import fort
 import notch
 import os
+import psycopg2.extras
 import requests
 import signal
 import sys
@@ -10,52 +10,54 @@ import sys
 log = notch.make_log('rfpio_api.get_projects')
 
 
-class Database(fort.PostgresDatabase):
-    def add_record(self, params):
-        sql = '''
-            insert into rfpio_projects (
-                project_id, project_name, client_name, status, project_type, stage,
-                stage_comments, sf_opportunity_stage, project_value, created_date, due_date,
-                completed_date, last_updated_date, project_owner, additional_primary_contacts,
-                num_of_people, requester_email, signed_nda, region, sf_account_id,
-                sf_opportunity_id, software_location, test_project_field, education_services_needed,
-                list_of_products, ips_or_services_needed, num_sections, num_questions,
-                num_not_answered, num_answer_library_used, num_manual, archived_date,
-                project_owner_name, internal_id, company_id, sections_in_scope, created_at
-            ) values (
-                %(project_id)s, %(project_name)s, %(client_name)s, %(status)s, %(project_type)s, %(stage)s,
-                %(stage_comments)s, %(sf_opportunity_stage)s, %(project_value)s, %(created_date)s, %(due_date)s,
-                %(completed_date)s, %(last_updated_date)s, %(project_owner)s, %(additional_primary_contacts)s,
-                %(num_of_people)s, %(requester_email)s, %(signed_nda)s, %(region)s, %(sf_account_id)s,
-                %(sf_opportunity_id)s, %(software_location)s, %(test_project_field)s, %(education_services_needed)s,
-                %(list_of_products)s, %(ips_or_services_needed)s, %(num_sections)s, %(num_questions)s,
-                %(num_not_answered)s, %(num_answer_library_used)s, %(num_manual)s, %(archived_date)s,
-                %(project_owner_name)s, %(internal_id)s, %(company_id)s, %(sections_in_scope)s, %(created_at)s
-            ) on conflict (project_id) do update set
-                project_name = %(project_name)s, client_name = %(client_name)s, status = %(status)s,
-                project_type = %(project_type)s, stage = %(stage)s, stage_comments = %(stage_comments)s,
-                sf_opportunity_stage = %(sf_opportunity_stage)s, project_value = %(project_value)s,
-                created_date = %(created_date)s, due_date = %(due_date)s, completed_date = %(completed_date)s,
-                last_updated_date = %(last_updated_date)s, project_owner = %(project_owner)s,
-                additional_primary_contacts = %(additional_primary_contacts)s, num_of_people = %(num_of_people)s,
-                requester_email = %(requester_email)s, signed_nda = %(signed_nda)s, region = %(region)s,
-                sf_account_id = %(sf_account_id)s, sf_opportunity_id = %(sf_opportunity_id)s,
-                software_location = %(software_location)s, test_project_field = %(test_project_field)s,
-                education_services_needed = %(education_services_needed)s, list_of_products = %(list_of_products)s,
-                ips_or_services_needed = %(ips_or_services_needed)s, num_sections = %(num_sections)s,
-                num_questions = %(num_questions)s, num_not_answered = %(num_not_answered)s,
-                num_answer_library_used = %(num_answer_library_used)s, num_manual = %(num_manual)s,
-                archived_date = %(archived_date)s, project_owner_name = %(project_owner_name)s,
-                internal_id = %(internal_id)s, company_id = %(company_id)s, sections_in_scope = %(sections_in_scope)s,
-                created_at = %(created_at)s
-        '''
-        self.u(sql, params)
+def upsert_projects(cur, project_records):
+    sql = '''
+        insert into rfpio_projects (
+            project_id, project_name, client_name, status, project_type, stage,
+            stage_comments, sf_opportunity_stage, project_value, created_date, due_date,
+            completed_date, last_updated_date, project_owner, additional_primary_contacts,
+            num_of_people, requester_email, signed_nda, region, sf_account_id,
+            sf_opportunity_id, software_location, test_project_field, education_services_needed,
+            list_of_products, ips_or_services_needed, num_sections, num_questions,
+            num_not_answered, num_answer_library_used, num_manual, archived_date,
+            project_owner_name, internal_id, company_id, sections_in_scope, created_at
+        ) values (
+            %(project_id)s, %(project_name)s, %(client_name)s, %(status)s, %(project_type)s, %(stage)s,
+            %(stage_comments)s, %(sf_opportunity_stage)s, %(project_value)s, %(created_date)s, %(due_date)s,
+            %(completed_date)s, %(last_updated_date)s, %(project_owner)s, %(additional_primary_contacts)s,
+            %(num_of_people)s, %(requester_email)s, %(signed_nda)s, %(region)s, %(sf_account_id)s,
+            %(sf_opportunity_id)s, %(software_location)s, %(test_project_field)s, %(education_services_needed)s,
+            %(list_of_products)s, %(ips_or_services_needed)s, %(num_sections)s, %(num_questions)s,
+            %(num_not_answered)s, %(num_answer_library_used)s, %(num_manual)s, %(archived_date)s,
+            %(project_owner_name)s, %(internal_id)s, %(company_id)s, %(sections_in_scope)s, %(created_at)s
+        ) on conflict (project_id) do update set
+            project_name = %(project_name)s, client_name = %(client_name)s, status = %(status)s,
+            project_type = %(project_type)s, stage = %(stage)s, stage_comments = %(stage_comments)s,
+            sf_opportunity_stage = %(sf_opportunity_stage)s, project_value = %(project_value)s,
+            created_date = %(created_date)s, due_date = %(due_date)s, completed_date = %(completed_date)s,
+            last_updated_date = %(last_updated_date)s, project_owner = %(project_owner)s,
+            additional_primary_contacts = %(additional_primary_contacts)s, num_of_people = %(num_of_people)s,
+            requester_email = %(requester_email)s, signed_nda = %(signed_nda)s, region = %(region)s,
+            sf_account_id = %(sf_account_id)s, sf_opportunity_id = %(sf_opportunity_id)s,
+            software_location = %(software_location)s, test_project_field = %(test_project_field)s,
+            education_services_needed = %(education_services_needed)s, list_of_products = %(list_of_products)s,
+            ips_or_services_needed = %(ips_or_services_needed)s, num_sections = %(num_sections)s,
+            num_questions = %(num_questions)s, num_not_answered = %(num_not_answered)s,
+            num_answer_library_used = %(num_answer_library_used)s, num_manual = %(num_manual)s,
+            archived_date = %(archived_date)s, project_owner_name = %(project_owner_name)s,
+            internal_id = %(internal_id)s, company_id = %(company_id)s, sections_in_scope = %(sections_in_scope)s,
+            created_at = %(created_at)s
+    '''
+    psycopg2.extras.execute_batch(cur, sql, project_records)
 
 
 def save_projects(projects, user_list=None):
     if user_list is None:
         user_list = {}
-    db = Database(os.getenv('DB'), minconn=3)
+
+    cnx = psycopg2.connect(os.getenv('DB'), cursor_factory=psycopg2.extras.DictCursor)
+
+    project_records = []
     for p in projects:
         p_products = p.get('customFields', {}).get('listofproducts', [])
         if not isinstance(p_products, list):
@@ -107,7 +109,13 @@ def save_projects(projects, user_list=None):
             pd.update({'completed_date': None})
         if pd.get('project_id') is None:
             continue
-        db.add_record(pd)
+        project_records.append(pd)
+
+    with cnx:
+        with cnx.cursor() as cur:
+            log.info(f'Found {len(project_records)} project records')
+            upsert_projects(cur, project_records)
+    cnx.close()
 
 
 def get_projects(token):
@@ -156,7 +164,7 @@ def main_job():
     user_list = get_users(token)
     projects = get_projects(token)
     save_projects(projects, user_list)
-    log.info(f'Found {len(projects)} projects')
+    log.info('Main job complete')
 
 
 def main():
