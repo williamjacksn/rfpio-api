@@ -12,8 +12,6 @@ certifi==2021.10.8
     # via requests
 charset-normalizer==2.0.12
     # via requests
-fort==1.0.1
-    # via -r requirements.in
 idna==3.3
     # via requests
 notch==2022.1
