@@ -158,13 +158,17 @@ def get_users(token) -> dict:
     return users
 
 
-def main_job():
+def main_job(repeat_interval_minutes: int = None):
     log.info('Running the main job')
     token = os.getenv('RFPIO_TOKEN')
     user_list = get_users(token)
     projects = get_projects(token)
     save_projects(projects, user_list)
-    log.info('Main job complete')
+    if repeat_interval_minutes:
+        repeat_message = f'see you again in {repeat_interval_minutes} minutes'
+    else:
+        repeat_message = 'quitting'
+    log.info(f'Main job complete, {repeat_message}')
 
 
 def main():
@@ -174,8 +178,8 @@ def main():
         log.info(f'This job will repeat every {repeat_interval_minutes} minutes')
         log.info('Change this value by setting the REPEAT_INTERVAL_MINUTES environment variable')
         scheduler = apscheduler.schedulers.blocking.BlockingScheduler()
-        scheduler.add_job(main_job, 'interval', minutes=repeat_interval_minutes)
-        scheduler.add_job(main_job)
+        scheduler.add_job(main_job, 'interval', args=[repeat_interval_minutes], minutes=repeat_interval_minutes)
+        scheduler.add_job(main_job, args=[repeat_interval_minutes])
         scheduler.start()
     else:
         main_job()

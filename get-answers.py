@@ -55,7 +55,7 @@ def get_answers(s: requests.Session):
             break
 
 
-def main_job():
+def main_job(repeat_interval_hours: int = None):
     log.info('Running the main job')
     cnx = psycopg2.connect(os.getenv('DB'), cursor_factory=psycopg2.extras.DictCursor)
 
@@ -103,7 +103,11 @@ def main_job():
                 upsert_answers(cur, answer_records)
     cnx.close()
     log.info(f'Found {count} total')
-    log.info('Main job complete')
+    if repeat_interval_hours:
+        repeat_message = f'see you again in {repeat_interval_hours} hours'
+    else:
+        repeat_message = 'quitting'
+    log.info(f'Main job complete, {repeat_message}')
 
 
 def main():
@@ -113,8 +117,8 @@ def main():
         log.info(f'This job will repeat every {repeat_interval_hours} hours')
         log.info('Change this value by setting the REPEAT_INTERVAL_HOURS environment variable')
         scheduler = apscheduler.schedulers.blocking.BlockingScheduler()
-        scheduler.add_job(main_job, 'interval', hours=repeat_interval_hours)
-        scheduler.add_job(main_job)
+        scheduler.add_job(main_job, 'interval', args=[repeat_interval_hours], hours=repeat_interval_hours)
+        scheduler.add_job(main_job, args=[repeat_interval_hours])
         scheduler.start()
     else:
         main_job()
