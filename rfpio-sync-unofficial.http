@@ -1,3 +1,29 @@
+GET https://app.rfpio.com/rfpserver/load/user-load-details
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+POST https://app.rfpio.com/rfpserver/master/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "backgroundColor": "#23b7e5",
+  "foregroundColor": "#fff",
+  "primaryBU": "{{primary-bu}}",
+  "type": "AL_TAGS",
+  "value": "test-tag",
+  "sortingOrder": 1
+}
+
+###
+
+GET https://app.rfpio.com/rfpserver/master/get?type=AL_TAGS
+Authorization: Bearer {{token}}
+
+###
+
 POST https://app.rfpio.com/rfpserver/projects/respond/get-count
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -21,7 +47,3 @@ Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/load/user-load-details
-Authorization: Bearer {{token}}
-
-###
