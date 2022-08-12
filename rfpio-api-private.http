@@ -4,6 +4,8 @@ Content-Type: application/json
 
 ###
 
+### create a new tag
+### returned data includes the new id
 POST https://app.rfpio.com/rfpserver/master/create
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -19,8 +21,42 @@ Content-Type: application/json
 
 ###
 
+### list all tags
 GET https://app.rfpio.com/rfpserver/master/get?type=AL_TAGS
 Authorization: Bearer {{token}}
+
+###
+
+# update a tag
+# id, primaryBU, type, and value are required
+# if you don't include some properties (like color and needTimeTrack), they will be reset to defaults
+POST https://app.rfpio.com/rfpserver/master/edit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "backgroundColor": "#335500",
+  "foregroundColor": "#ffffff",
+  "id": "{{tag-id}}",
+  "primaryBU": "{{primary-bu}}",
+  "type": "AL_TAGS",
+  "value": "test-tag-new-name"
+}
+
+###
+
+# delete a tag
+# value can be any string
+POST https://app.rfpio.com/rfpserver/settings/delete-AL_TAGS
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": "{{tag-id}}",
+  "primaryBU": "{{primary-bu}}",
+  "type": "AL_TAGS",
+  "value": ""
+}
 
 ###
 
