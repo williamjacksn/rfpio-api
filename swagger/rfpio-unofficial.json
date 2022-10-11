@@ -1,0 +1,539 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "RFPIO API",
+    "version": "1.0.0",
+    "title": "RFPIO API",
+    "termsOfService": "None",
+    "contact": {},
+    "license": {
+      "name": "None"
+    }
+  },
+  "host": "app.rfpio.com",
+  "basePath": "/rfpserver",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/master/get": {
+      "get": {
+        "operationId": "master-get",
+        "produces": [
+          "application/json"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/master-get"
+            }
+          }
+        }
+      }
+    },
+    "/projects/respond/get-count": {
+      "post": {
+        "tags": [
+          "get-count"
+        ],
+        "summary": "None",
+        "description": "None",
+        "operationId": "get-count",
+        "produces": [
+          "application/json"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer token",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/get-count"
+            }
+          }
+        }
+      }
+    },
+    "/projects/respond/get-filtered-projects": {
+      "post": {
+        "tags": [
+          "get-filtered-projects"
+        ],
+        "summary": "",
+        "description": "",
+        "operationId": "get-filtered-projects",
+        "produces": [
+          "application/json"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/get-filtered-projects_Request##body"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer token",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "schema": {
+              "$ref": "#/definitions/get-filtered-projects"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "dataItem": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "primaryBU": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "backgroundColor": {
+          "type": "string"
+        },
+        "foregroundColor": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "needTimeTrack": {
+          "type": "boolean"
+        },
+        "lowerCase": {
+          "type": "string"
+        },
+        "updatedDate": {
+          "type": "string"
+        },
+        "sortingOrder": {
+          "type": "number"
+        },
+        "entity": {
+          "type": "string"
+        }
+      }
+    },
+    "master-get": {
+      "properties": {
+        "dataList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/dataItem"
+          }
+        }
+      }
+    },
+    "get-count": {
+      "properties": {
+        "ARCHIVED": {
+          "type": "integer"
+        },
+        "IN_PROGRESS": {
+          "type": "integer"
+        },
+        "DELETED": {
+          "type": "integer"
+        }
+      }
+    },
+    "get-filtered-projects##projects##customFields": {
+      "properties": {
+        "useremailaddress": {
+          "type": "string"
+        },
+        "projectname": {
+          "type": "string"
+        },
+        "projectdescription": {
+          "type": "string"
+        },
+        "nda": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectduedate": {
+          "type": "string"
+        },
+        "projecttype": {
+          "type": "string"
+        },
+        "opportunityid": {
+          "type": "string"
+        },
+        "accountid": {
+          "type": "string"
+        },
+        "contactemail": {
+          "type": "string"
+        },
+        "business_drivers": {
+          "type": "string"
+        },
+        "listofproducts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locationofsoftware": {
+          "type": "string"
+        },
+        "services_needed": {
+          "type": "string"
+        },
+        "infatraining": {
+          "type": "string"
+        },
+        "additionalprimarycontacts": {
+          "type": "string"
+        },
+        "clientname": {
+          "type": "string"
+        },
+        "clientaddress1": {
+          "type": "string"
+        },
+        "clientphone": {
+          "type": "string"
+        },
+        "clientemail": {
+          "type": "string"
+        },
+        "test_project_field": {
+          "type": "string"
+        },
+        "regionprojectlevel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectcategory": {
+          "type": "string"
+        },
+        "project_id#code": {
+          "type": "string"
+        },
+        "project_id#value": {
+          "type": "number",
+          "format": "int32"
+        },
+        "project_id": {
+          "type": "string"
+        }
+      }
+    },
+    "get-filtered-projects##projects##projectStage": {
+      "properties": {
+        "stage": {
+          "type": "string"
+        },
+        "updatedTs": {
+          "type": "string"
+        }
+      }
+    },
+    "get-filtered-projects##projects##answerLibraryUsedCount": {
+      "properties": {
+        "totalQuestion": {
+          "type": "number",
+          "format": "int32"
+        }
+      }
+    },
+    "project": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string"
+        },
+        "lastUpdateTs": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "$ref": "#/definitions/get-filtered-projects##projects##customFields"
+        },
+        "businessUnits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primaryBU": {
+          "type": "string"
+        },
+        "sharedBUs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "issuerName": {
+          "type": "string"
+        },
+        "issuerAddress1": {
+          "type": "string"
+        },
+        "issuerPhone": {
+          "type": "string"
+        },
+        "issuerEmail": {
+          "type": "string"
+        },
+        "dealSize": {
+          "type": "number"
+        },
+        "projectType": {
+          "type": "string"
+        },
+        "projectFormat": {
+          "type": "string"
+        },
+        "rfpType": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "dueDate": {
+          "type": "string"
+        },
+        "ownedBy": {
+          "type": "string"
+        },
+        "additionalContacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teamMembers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectStage": {
+          "$ref": "#/definitions/get-filtered-projects##projects##projectStage"
+        },
+        "sampleRFPFlag": {
+          "type": "number"
+        },
+        "diffTime": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        },
+        "sectionCount": {
+          "type": "number"
+        },
+        "sectionCompletionCount": {
+          "type": "number"
+        },
+        "totalTaskCount": {
+          "type": "number"
+        },
+        "totalCompletedTaskCount": {
+          "type": "number"
+        },
+        "totalQuestionCount": {
+          "type": "number"
+        },
+        "totalAnsweredCount": {
+          "type": "number"
+        },
+        "exported": {
+          "type": "boolean"
+        },
+        "solutionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "archiveProjectId": {
+          "type": "string"
+        },
+        "totalAnsweredUsingAL": {
+          "type": "number"
+        },
+        "autoRespondCount": {
+          "type": "number"
+        },
+        "autoRespondEditCount": {
+          "type": "number"
+        },
+        "answerLibUsedCount": {
+          "type": "number"
+        },
+        "answerLibUsedEditCount": {
+          "type": "number"
+        },
+        "dataTransferStatus": {
+          "type": "string"
+        },
+        "archivedDate": {
+          "type": "string"
+        },
+        "archivedBy": {
+          "type": "string"
+        },
+        "answerLibraryUsedCount": {
+          "$ref": "#/definitions/get-filtered-projects##projects##answerLibraryUsedCount"
+        },
+        "answerTemplateUsed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "needToSetQuestionReviewers": {
+          "type": "boolean"
+        },
+        "fromImport": {
+          "type": "boolean"
+        },
+        "entity": {
+          "type": "string"
+        }
+      }
+    },
+    "get-filtered-projects": {
+      "properties": {
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/project"
+          }
+        }
+      }
+    },
+    "get-filtered-projects_Request##body##query": {
+      "properties": {
+        "sortBy": {
+          "type": "string"
+        },
+        "sortingOrder": {
+          "type": "number",
+          "format": "int32"
+        }
+      }
+    },
+    "get-filtered-projects_Request##body": {
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "number",
+          "format": "int32"
+        },
+        "query": {
+          "$ref": "#/definitions/get-filtered-projects_Request##body##query"
+        }
+      }
+    },
+    "get-filtered-projects_Request": {
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/get-filtered-projects_Request##body"
+        }
+      }
+    }
+  }
+}

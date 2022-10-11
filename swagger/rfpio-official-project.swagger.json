@@ -1,0 +1,4551 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "rfpio-official-project",
+    "version": "1.0.0",
+    "title": "rfpio-official-project"
+  },
+  "host": "app.rfpio.com",
+  "basePath": "/rfpserver",
+  "schemes": [
+    "https"
+  ],
+  "tags": [
+    {
+      "name": "Project",
+      "description": "APIs to create, update and fetch project details"
+    }
+  ],
+  "paths": {
+    "/ext/v1/projects/{projectId}": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Get details of a project",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getProjectDetails",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectResponseVO"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/{projectId}/activities": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Gets the list of Project Activities of a particular project",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getActivities_1",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "lastActivityId",
+            "in": "query",
+            "description": "Id of the last record in the previous response can be specified to get the next set of result",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Limits the no of activities in the response. If no limit is set, default value, 25 is set",
+            "required": false,
+            "type": "integer",
+            "default": 25,
+            "format": "int32"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectActivitiesList"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/tasks": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Gets the list of tasks by projectId and/or userId.Only Admin or SuperAdmin can view the tasks",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getAllTaskDetails",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "Project ID",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "Email Address of the user",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/update/{projectId}": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Updates an existing project in a company",
+        "description": "Use API token of the user for authorization",
+        "operationId": "updateProject",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/BaseProjectExtVO"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectResponseVO"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/{projectId}/get-question-activities": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Gets Project Question Activities",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getQuestionActivities",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "lastActivityId",
+            "in": "query",
+            "description": "Id of the last record in the previous response can be specified to get the next set of result",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "limits the no of activities in the response. If no limit is set, default value, 25 is set",
+            "required": false,
+            "type": "integer",
+            "default": 25,
+            "format": "int32"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/QuestionActivityExternalVOList"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/search-project-questions/{projectId}": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Searches for Q&A pairs based on the query from a project",
+        "description": "Use API token of the user for authorization",
+        "operationId": "searchProjectQuestions",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "limit the no of records in the response. If limit is given as -1, it returns just the total number of questions.If no limit is set, then all questions in the project are returned in the response",
+            "required": false,
+            "type": "integer",
+            "default": 25,
+            "format": "int32"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/ProjectQuestionSearchExternalVO"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectQuestionsExtVOList"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Get the list of projects applying various filters. Archived projects are excluded in the results. ",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getProjects",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/ProjectSearchQueryExternalVO"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectExtVOList"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/get-comments": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Get comments related to a question of a project",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getComments",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "ExternalQuestionCommentVO",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ExternalQuestionCommentVO"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectExternalDiscussionVO"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/get-cost-estimates": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Get cost estimates of a project",
+        "description": "Use API token of the user for authorization",
+        "operationId": "getProjectCostList",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "Project ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "sectionId",
+            "in": "query",
+            "description": "Section ID",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ProjectCostVOList"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/create": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Creates a new project in a company",
+        "description": "Use API token of the user for authorization",
+        "operationId": "createProject",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "ProjectRequestVO",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProjectRequestVO"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/ProjectResponseVO"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/create-tasks": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Creates a new Task in a project",
+        "description": "Use API token of the user for authorization",
+        "operationId": "createTasks",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "TaskExternalRequestVO",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TaskExternalRequestVO"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/ProjectResponseVO"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ext/v1/projects/attachments/{companyId}/{fileId}": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "Download attachment",
+        "description": "To download the file attachment associated with a company. Use API token of the user for authorization",
+        "operationId": "fetchFileAttachment_2",
+        "produces": [
+          "application/octet-stream"
+        ],
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "description": "company Id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "fileId",
+            "in": "path",
+            "description": "File Id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer [api_token]",
+            "required": true,
+            "type": "string",
+            "default": "Bearer "
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "CommentVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "boolean"
+        },
+        "publicChat": {
+          "type": "boolean"
+        },
+        "parentId": {
+          "type": "string"
+        },
+        "userName": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "RESOLVED",
+            "UN_RESOLVED",
+            "ALL"
+          ]
+        },
+        "resolvedBy": {
+          "type": "string"
+        },
+        "partnerCompanyId": {
+          "type": "string"
+        },
+        "resolvedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mentions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProjectFileVO"
+          }
+        }
+      }
+    },
+    "CompanyGuestAccessVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "guest": {
+          "type": "string"
+        },
+        "entityId": {
+          "type": "string"
+        },
+        "entityType": {
+          "type": "string",
+          "enum": [
+            "ANSWER_LIBRARY",
+            "PROJECT",
+            "PROPOSAL",
+            "CUSTOM_REPORT",
+            "CUSTOM_DASHBOARD",
+            "EMAIL_ATTACHMENT"
+          ]
+        },
+        "view": {
+          "type": "boolean"
+        },
+        "edit": {
+          "type": "boolean"
+        },
+        "comment": {
+          "type": "boolean"
+        },
+        "download": {
+          "type": "boolean"
+        },
+        "redLine": {
+          "type": "boolean"
+        },
+        "expiryDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdatedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sharedByUser": {
+          "type": "string"
+        },
+        "additionalDetails": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "HistoricalSearchResponseVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "newId": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "projectName": {
+          "type": "string"
+        },
+        "sectionId": {
+          "type": "string"
+        },
+        "sectionName": {
+          "type": "string"
+        },
+        "questionMatch": {
+          "type": "string"
+        },
+        "openCommentCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "commentMention": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "importFileName": {
+          "type": "string"
+        },
+        "alertText": {
+          "type": "string"
+        },
+        "standardResponse": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CommentVO"
+          }
+        },
+        "linkId": {
+          "type": "string"
+        },
+        "contentScore": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "moderationContentId": {
+          "type": "string"
+        },
+        "hasRetainedCopy": {
+          "type": "boolean"
+        },
+        "usedQuestion": {
+          "type": "string"
+        },
+        "tagsMap": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/MasterDataVO"
+          }
+        },
+        "updateDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updateBy": {
+          "type": "string"
+        },
+        "alternateQuestions": {
+          "type": "string"
+        },
+        "answerMatch": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NameValuePair"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "score": {
+          "type": "number",
+          "format": "float"
+        },
+        "status": {
+          "type": "string"
+        },
+        "privacySetting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "editPrivacySetting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approvers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dueDate": {
+          "type": "string"
+        },
+        "followUpDates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastReviewedOn": {
+          "type": "string"
+        },
+        "customReviewCycleInDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "numUsed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "usedInProject": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "lastUsedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewed": {
+          "type": "boolean"
+        },
+        "needReview": {
+          "type": "boolean"
+        },
+        "starRating": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "reviewFlag": {
+          "type": "boolean"
+        },
+        "reviewStatus": {
+          "type": "boolean"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ansLibUsedType": {
+          "type": "string",
+          "enum": [
+            "AUTO_RESPOND_RAN",
+            "AUTO_RESPOND_IDENTIFIED",
+            "AUTO_RESPOND",
+            "AUTO_RESPOND_EDITED",
+            "LIB_USED",
+            "LIB_EDITED",
+            "MANUAL"
+          ]
+        },
+        "ansLibBestAnswerId": {
+          "type": "string"
+        },
+        "collectionList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guestAccessList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CompanyGuestAccessVO"
+          }
+        },
+        "message": {
+          "type": "string"
+        },
+        "guestNotifyAll": {
+          "type": "boolean"
+        },
+        "predictedTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discardedTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "predictedOwners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discardedOwners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "questionMD5Value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answerMD5Value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProjectFileVO"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "predictedApprovers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discardedApprovers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pendingId": {
+          "type": "string"
+        },
+        "hasImage": {
+          "type": "boolean"
+        },
+        "translationMetaData": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "reviewedList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewWorkflow": {
+          "type": "string"
+        },
+        "reviewId": {
+          "type": "string"
+        },
+        "languageReviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subscriptionByList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alReviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onDemandReviewWorkflow": {
+          "type": "string"
+        },
+        "hasOnDemandReview": {
+          "type": "boolean"
+        },
+        "subscriptionNotifyList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collectionNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deletedBy": {
+          "type": "string"
+        },
+        "deletedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "previousState": {
+          "type": "string"
+        },
+        "linkedContent": {
+          "type": "boolean"
+        },
+        "entity": {
+          "type": "string",
+          "enum": [
+            "ANSWER_TYPE_TEMPLATE",
+            "EXPORT_TEMPLATE",
+            "SECTION_TEMPLATE",
+            "VENDORS",
+            "ANSWER_LIBRARY",
+            "DOCUMENT_LIBRARY",
+            "MASTER_DATA",
+            "PREFERENCES",
+            "COMPANY",
+            "USERS",
+            "INTEGRATION",
+            "SECTION_GROUP",
+            "PROJECT",
+            "CUSTOM_STOPWORDS",
+            "CUSTOM_FIELD",
+            "AL_COLLECTION",
+            "TASK_TEMPLATE",
+            "INTAKE_REQUEST",
+            "WORKFLOW",
+            "SUPPORT_ACCESS_CONTROL",
+            "USER_ACCOUNT",
+            "RELATED_WORDS",
+            "BUSINESS_UNITS",
+            "SOLUTION_TEMPLATE",
+            "SOLUTION",
+            "CUSTOM_ROLE",
+            "PROPOSAL_TEMPLATE",
+            "EMAIL_TEMPLATE",
+            "PROJECT_NOTES",
+            "SAVED_SEARCH",
+            "TEAMS",
+            "ISSUE_TRACKING",
+            "LINKED_COMPANIES",
+            "CUSTOM_REPORTS",
+            "CUSTOM_DASHBOARD",
+            "WIDGETS",
+            "DICTIONARY",
+            "MS_OFFICE_COMPANION"
+          ]
+        }
+      }
+    },
+    "MasterDataVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "PROJECT_TYPE",
+            "PROJECT_STAGE",
+            "GUEST",
+            "AL_TAGS",
+            "STANDARD_RESPONSES",
+            "ANSWER_TEMPLATE",
+            "PROJECT_FLAGS"
+          ]
+        },
+        "value": {
+          "type": "string"
+        },
+        "backgroundColor": {
+          "type": "string"
+        },
+        "foregroundColor": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "IN_ACTIVE",
+            "DEFAULT"
+          ]
+        },
+        "needTimeTrack": {
+          "type": "boolean"
+        },
+        "ansTemplateData": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "lowerCase": {
+          "type": "string"
+        },
+        "projectFormat": {
+          "type": "string",
+          "enum": [
+            "QUESTION_AND_ANSWER",
+            "DESCRIPTIVE_PROPOSAL"
+          ]
+        },
+        "updatedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sortingOrder": {
+          "type": "number",
+          "format": "double"
+        },
+        "entity": {
+          "type": "string",
+          "enum": [
+            "ANSWER_TYPE_TEMPLATE",
+            "EXPORT_TEMPLATE",
+            "SECTION_TEMPLATE",
+            "VENDORS",
+            "ANSWER_LIBRARY",
+            "DOCUMENT_LIBRARY",
+            "MASTER_DATA",
+            "PREFERENCES",
+            "COMPANY",
+            "USERS",
+            "INTEGRATION",
+            "SECTION_GROUP",
+            "PROJECT",
+            "CUSTOM_STOPWORDS",
+            "CUSTOM_FIELD",
+            "AL_COLLECTION",
+            "TASK_TEMPLATE",
+            "INTAKE_REQUEST",
+            "WORKFLOW",
+            "SUPPORT_ACCESS_CONTROL",
+            "USER_ACCOUNT",
+            "RELATED_WORDS",
+            "BUSINESS_UNITS",
+            "SOLUTION_TEMPLATE",
+            "SOLUTION",
+            "CUSTOM_ROLE",
+            "PROPOSAL_TEMPLATE",
+            "EMAIL_TEMPLATE",
+            "PROJECT_NOTES",
+            "SAVED_SEARCH",
+            "TEAMS",
+            "ISSUE_TRACKING",
+            "LINKED_COMPANIES",
+            "CUSTOM_REPORTS",
+            "CUSTOM_DASHBOARD",
+            "WIDGETS",
+            "DICTIONARY",
+            "MS_OFFICE_COMPANION"
+          ]
+        }
+      }
+    },
+    "NameValuePair": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "ProjectFileVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "fileId": {
+          "type": "string"
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "projectFileStatus": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "IN_PROGRESS",
+            "COMPLETE",
+            "ERROR",
+            "CLEANUP_PROCESS"
+          ]
+        },
+        "fileType": {
+          "type": "string"
+        },
+        "downloadAuthKey": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "uploadType": {
+          "type": "string"
+        },
+        "uploadBy": {
+          "type": "string"
+        },
+        "md5Value": {
+          "type": "string"
+        },
+        "oldFileId": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "LOCAL_DRIVE",
+            "DROPBOX",
+            "GOOGLE_DRIVE",
+            "BOX",
+            "ONE_DRIVE",
+            "SALESFORCE",
+            "DOCUMENT_LIBRARY",
+            "SECTION_TEMPLATE",
+            "SHAREPOINT",
+            "PIPEDRIVE",
+            "PIPELINE_DEALS",
+            "MICROSOFT_TEAMS",
+            "MICROSOFT_DYNAMICS_CRM",
+            "HUBSPOT",
+            "SLACK",
+            "PARTNER_COMPANY"
+          ]
+        },
+        "templateType": {
+          "type": "string"
+        },
+        "partnerDownloadAuthKey": {
+          "type": "string"
+        },
+        "fileGroup": {
+          "type": "string",
+          "enum": [
+            "ATTACH",
+            "EMBED"
+          ]
+        },
+        "sourceLanguage": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ATTACHMENT",
+            "LINKED"
+          ]
+        },
+        "linkedDocumentId": {
+          "type": "string"
+        }
+      }
+    },
+    "AnswerLibraryVO": {
+      "type": "object",
+      "required": [
+        "alternateQuestions",
+        "question"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "projectName": {
+          "type": "string",
+          "example": "TestProjectName",
+          "description": "Project Name"
+        },
+        "sectionName": {
+          "type": "string",
+          "example": "TestSection",
+          "description": "Section Name"
+        },
+        "alertText": {
+          "type": "string",
+          "example": "TestAlertText",
+          "description": "Alert Text"
+        },
+        "standardResponse": {
+          "type": "string",
+          "example": "TestStandardResponse",
+          "description": "Standard Response"
+        },
+        "question": {
+          "type": "string",
+          "example": "Brief details about your company",
+          "description": "Question"
+        },
+        "alternateQuestions": {
+          "type": "string",
+          "example": "Alternate question on details about your company",
+          "description": "Alternate Question"
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NameValuePair"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags",
+          "items": {
+            "type": "string"
+          }
+        },
+        "privacySetting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "editPrivacySetting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "starRating": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "collectionList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dueDate": {
+          "type": "string",
+          "example": "yyyy-MM-dd",
+          "description": "dueDate"
+        },
+        "followUpDates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "customReviewCycleInDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "moderators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enableReview": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AnswerLibrarySearchVO": {
+      "type": "object",
+      "required": [
+        "limit",
+        "metadata"
+      ],
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "example": "*",
+          "description": "Keyword in the answer"
+        },
+        "collectionList": {
+          "type": "array",
+          "description": "Collection ID",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tagSearch": {
+          "type": "array",
+          "description": "Name of the Tag under which a answer library content is tagged",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectSearch": {
+          "type": "array",
+          "description": "Name of the project from where the Q&A originated. It can take multiple project names",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sectionSearch": {
+          "type": "array",
+          "description": "Name of the Section from where the Q&A originated. It can take multiple section names",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owners": {
+          "type": "array",
+          "description": "Owners of the answer",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approvers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "starRating": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Star rating of the answer"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32",
+          "example": 25,
+          "description": "No of limited records to be displayed in the result. Maximum limit:50. If the limit=0, then only the total number of records(just the count) matched will be returned in the response."
+        },
+        "cursor": {
+          "type": "string",
+          "example": "*",
+          "description": "Next pagination start record"
+        },
+        "metadata": {
+          "type": "boolean",
+          "description": "To get the complete details of the answer library content, set the metadata as true"
+        }
+      }
+    },
+    "OrganizationActivityVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "performedBy": {
+          "type": "string"
+        },
+        "activityDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "oldValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "newValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "diffValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "editedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CREATED",
+            "EDITED",
+            "DELETED",
+            "ARCHIVED",
+            "UNARCHIVED",
+            "TRASH",
+            "RESTORED",
+            "IN_PROGRESS",
+            "QUESTION_CREATED",
+            "QUESTION_EDITED",
+            "QUESTION_DELETED",
+            "VENDOR_CONTACT_ADDED",
+            "VENDOR_CONTACT_EDITED",
+            "VENDOR_CONTACT_DELETED",
+            "COMPANY_ACTIVATED",
+            "COMPANY_LINKED",
+            "COMPANY_LINK_REQUEST_ADDED",
+            "COMPANY_LINK_REQUEST_UPDATED",
+            "COMPANY_UNLINKED",
+            "COMPANY_LINK_REQUEST_CANCELED",
+            "COMPANY_LINK_REQUEST_REJECTED",
+            "COMPANY_LINK_REQUEST_DELETED",
+            "FILE_ADDED",
+            "FILE_DELETED",
+            "TASK_CREATED",
+            "TASK_COMPLETED",
+            "REVIEW_COMPLETED",
+            "MODERATION",
+            "PUBLISHED",
+            "REJECTED",
+            "GUEST_ADDED",
+            "GUEST_EDITED",
+            "GUEST_DELETED",
+            "CONVERTED",
+            "COMMENT_ADDED",
+            "COMMENT_EDITED",
+            "COMMENT_DELETED",
+            "IMPORTED",
+            "EXPORTED",
+            "MODERATION_IMPORTED",
+            "MODERATION_EXPORTED",
+            "USER_ADDED",
+            "SUPPORT_ADDED",
+            "SUPPORT_EDITED",
+            "SUPPORT_DELETED",
+            "CONTENT_MERGED",
+            "CONTENT_SUBSCRIBED",
+            "CONTENT_UNSUBSCRIBED",
+            "CONTENT_AUTO_SUBSCRIBED",
+            "CONTENT_AUTO_UNSUBSCRIBED",
+            "LINKED_CONTENT_REVIEW_COMPLETED",
+            "CONTEXT_CREATED",
+            "CONTEXT_DELETED",
+            "CONTEXT_EDITED",
+            "OWNERSHIP_REASSIGNED",
+            "CONTENT_SHARED",
+            "RESET",
+            "REQUEST_RESENT",
+            "COLLECTION_SHARED",
+            "COLLECTION_REVOKED",
+            "ANSWER_LIB_USED_BY_LINKED_CMP",
+            "CLONED",
+            "STYLE_CREATED",
+            "STYLE_UPDATED",
+            "STYLE_DELETED",
+            "FONT_ADDED",
+            "PROJECT_METADATA_IMPORTED",
+            "ERROR_PROJECT_METADATA_IMPORTED",
+            "ANS_LIB_RANGE_PROCESSED",
+            "ANS_LIB_CC_PROCESSED",
+            "AUTO_INC_CF_PROCESSED",
+            "COMMENTS",
+            "WIDGET_ADDED",
+            "WIDGET_UPDATED",
+            "WIDGET_DELETED",
+            "DICTIONARY_ADDED",
+            "DICTIONARY_UPDATED",
+            "DICTIONARY_DELETED",
+            "CATEGORY_ADDED",
+            "CATEGORY_UPDATED",
+            "CATEGORY_DELETED",
+            "TRANSLATION_ACCEPTED",
+            "REVIEW_COMPLETED_BY_NON_OWNER",
+            "DOCUMENT_LINKED",
+            "DOCUMENT_UNLINKED",
+            "DOCUMENT_VERSION_DELETED",
+            "DOCUMENT_VERSION_ADDED",
+            "DOCUMENT_VERSION_UPDATED"
+          ]
+        },
+        "typeDescription": {
+          "type": "string"
+        },
+        "entityName": {
+          "type": "string"
+        },
+        "entityType": {
+          "type": "string",
+          "enum": [
+            "ANSWER_TYPE_TEMPLATE",
+            "EXPORT_TEMPLATE",
+            "SECTION_TEMPLATE",
+            "VENDORS",
+            "ANSWER_LIBRARY",
+            "DOCUMENT_LIBRARY",
+            "MASTER_DATA",
+            "PREFERENCES",
+            "COMPANY",
+            "USERS",
+            "INTEGRATION",
+            "SECTION_GROUP",
+            "PROJECT",
+            "CUSTOM_STOPWORDS",
+            "CUSTOM_FIELD",
+            "AL_COLLECTION",
+            "TASK_TEMPLATE",
+            "INTAKE_REQUEST",
+            "WORKFLOW",
+            "SUPPORT_ACCESS_CONTROL",
+            "USER_ACCOUNT",
+            "RELATED_WORDS",
+            "BUSINESS_UNITS",
+            "SOLUTION_TEMPLATE",
+            "SOLUTION",
+            "CUSTOM_ROLE",
+            "PROPOSAL_TEMPLATE",
+            "EMAIL_TEMPLATE",
+            "PROJECT_NOTES",
+            "SAVED_SEARCH",
+            "TEAMS",
+            "ISSUE_TRACKING",
+            "LINKED_COMPANIES",
+            "CUSTOM_REPORTS",
+            "CUSTOM_DASHBOARD",
+            "WIDGETS",
+            "DICTIONARY",
+            "MS_OFFICE_COMPANION"
+          ]
+        },
+        "entityTypeDescription": {
+          "type": "string"
+        },
+        "entityId": {
+          "type": "string"
+        },
+        "answerLog": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "oldAnswerLog": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "questionLog": {
+          "type": "string"
+        },
+        "oldQuestionLog": {
+          "type": "string"
+        },
+        "entityData": {
+          "type": "object"
+        }
+      }
+    },
+    "OrganizationActivityVOList": {
+      "type": "object",
+      "properties": {
+        "activities": {
+          "type": "array",
+          "xml": {
+            "wrapped": true
+          },
+          "items": {
+            "$ref": "#/definitions/OrganizationActivityVO"
+          }
+        }
+      }
+    },
+    "CompanyActivitiesSearchExternalVO": {
+      "type": "object",
+      "properties": {
+        "entityType": {
+          "type": "string",
+          "enum": [
+            "ANSWER_TYPE_TEMPLATE",
+            "EXPORT_TEMPLATE",
+            "SECTION_TEMPLATE",
+            "VENDORS",
+            "ANSWER_LIBRARY",
+            "DOCUMENT_LIBRARY",
+            "MASTER_DATA",
+            "PREFERENCES",
+            "COMPANY",
+            "USERS",
+            "INTEGRATION",
+            "SECTION_GROUP",
+            "PROJECT",
+            "CUSTOM_STOPWORDS",
+            "CUSTOM_FIELD",
+            "AL_COLLECTION",
+            "TASK_TEMPLATE",
+            "INTAKE_REQUEST",
+            "WORKFLOW",
+            "SUPPORT_ACCESS_CONTROL",
+            "USER_ACCOUNT",
+            "RELATED_WORDS",
+            "BUSINESS_UNITS",
+            "SOLUTION_TEMPLATE",
+            "SOLUTION",
+            "CUSTOM_ROLE",
+            "PROPOSAL_TEMPLATE",
+            "EMAIL_TEMPLATE",
+            "PROJECT_NOTES",
+            "SAVED_SEARCH",
+            "TEAMS",
+            "ISSUE_TRACKING",
+            "LINKED_COMPANIES",
+            "CUSTOM_REPORTS",
+            "CUSTOM_DASHBOARD",
+            "WIDGETS",
+            "DICTIONARY",
+            "MS_OFFICE_COMPANION"
+          ]
+        },
+        "activityType": {
+          "type": "string",
+          "enum": [
+            "CREATED",
+            "EDITED",
+            "DELETED",
+            "ARCHIVED",
+            "UNARCHIVED",
+            "TRASH",
+            "RESTORED",
+            "IN_PROGRESS",
+            "QUESTION_CREATED",
+            "QUESTION_EDITED",
+            "QUESTION_DELETED",
+            "VENDOR_CONTACT_ADDED",
+            "VENDOR_CONTACT_EDITED",
+            "VENDOR_CONTACT_DELETED",
+            "COMPANY_ACTIVATED",
+            "COMPANY_LINKED",
+            "COMPANY_LINK_REQUEST_ADDED",
+            "COMPANY_LINK_REQUEST_UPDATED",
+            "COMPANY_UNLINKED",
+            "COMPANY_LINK_REQUEST_CANCELED",
+            "COMPANY_LINK_REQUEST_REJECTED",
+            "COMPANY_LINK_REQUEST_DELETED",
+            "FILE_ADDED",
+            "FILE_DELETED",
+            "TASK_CREATED",
+            "TASK_COMPLETED",
+            "REVIEW_COMPLETED",
+            "MODERATION",
+            "PUBLISHED",
+            "REJECTED",
+            "GUEST_ADDED",
+            "GUEST_EDITED",
+            "GUEST_DELETED",
+            "CONVERTED",
+            "COMMENT_ADDED",
+            "COMMENT_EDITED",
+            "COMMENT_DELETED",
+            "IMPORTED",
+            "EXPORTED",
+            "MODERATION_IMPORTED",
+            "MODERATION_EXPORTED",
+            "USER_ADDED",
+            "SUPPORT_ADDED",
+            "SUPPORT_EDITED",
+            "SUPPORT_DELETED",
+            "CONTENT_MERGED",
+            "CONTENT_SUBSCRIBED",
+            "CONTENT_UNSUBSCRIBED",
+            "CONTENT_AUTO_SUBSCRIBED",
+            "CONTENT_AUTO_UNSUBSCRIBED",
+            "LINKED_CONTENT_REVIEW_COMPLETED",
+            "CONTEXT_CREATED",
+            "CONTEXT_DELETED",
+            "CONTEXT_EDITED",
+            "OWNERSHIP_REASSIGNED",
+            "CONTENT_SHARED",
+            "RESET",
+            "REQUEST_RESENT",
+            "COLLECTION_SHARED",
+            "COLLECTION_REVOKED",
+            "ANSWER_LIB_USED_BY_LINKED_CMP",
+            "CLONED",
+            "STYLE_CREATED",
+            "STYLE_UPDATED",
+            "STYLE_DELETED",
+            "FONT_ADDED",
+            "PROJECT_METADATA_IMPORTED",
+            "ERROR_PROJECT_METADATA_IMPORTED",
+            "ANS_LIB_RANGE_PROCESSED",
+            "ANS_LIB_CC_PROCESSED",
+            "AUTO_INC_CF_PROCESSED",
+            "COMMENTS",
+            "WIDGET_ADDED",
+            "WIDGET_UPDATED",
+            "WIDGET_DELETED",
+            "DICTIONARY_ADDED",
+            "DICTIONARY_UPDATED",
+            "DICTIONARY_DELETED",
+            "CATEGORY_ADDED",
+            "CATEGORY_UPDATED",
+            "CATEGORY_DELETED",
+            "TRANSLATION_ACCEPTED",
+            "REVIEW_COMPLETED_BY_NON_OWNER",
+            "DOCUMENT_LINKED",
+            "DOCUMENT_UNLINKED",
+            "DOCUMENT_VERSION_DELETED",
+            "DOCUMENT_VERSION_ADDED",
+            "DOCUMENT_VERSION_UPDATED"
+          ]
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fromDate": {
+          "type": "string",
+          "example": "2019-01-17 00:00:00 +05:30"
+        },
+        "toDate": {
+          "type": "string",
+          "example": "2020-01-17 00:00:00 +05:30"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32",
+          "example": 100,
+          "description": "Limit is to specify the number of activities to be retrieved. By default the limit is 100.Limit value should be less than or equal to 100. If limit is greater than 100, the system defaults the limit to 100."
+        },
+        "lastActivityId": {
+          "type": "string"
+        }
+      }
+    },
+    "CompanyCustomFieldExtVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "TEXT_BOX",
+            "DROPDOWN",
+            "RADIO",
+            "CHECKBOX",
+            "LABEL",
+            "DATE",
+            "TEXT_AREA",
+            "SELECT_USER",
+            "DATE_AND_TIME",
+            "AUTO_INCREMENTAL",
+            "MULTI_SELECT_DROPDOWN"
+          ]
+        },
+        "allowedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mandatory": {
+          "type": "boolean"
+        }
+      }
+    },
+    "MessageExtVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "messageText": {
+          "type": "string"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sender": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "ChatSearchExternalVO": {
+      "type": "object",
+      "properties": {
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "senders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fromDate": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2019-01-14T10:19:46.425Z",
+          "description": "To filter the messages with date range from the specified date"
+        },
+        "toDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "To filter the messages with date range to the specified date"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32",
+          "example": 100,
+          "description": "Limit is to specify the number of messages to be retrieved. Limit value should be less than or equal to 100. If limit is greater than 100, the system defaults the limit to 100."
+        },
+        "lastMessageId": {
+          "type": "string",
+          "description": "Number of messages is retrieved based on the limit specified. To get the next set of records, copy the ID of the last message in the response and provide that value in the request's lastMessageId param and hit the API again."
+        }
+      }
+    },
+    "CRMDetails": {
+      "type": "object",
+      "properties": {
+        "objectId": {
+          "type": "string"
+        },
+        "recordId": {
+          "type": "string"
+        },
+        "objectType": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "SALESFORCE",
+            "PIPEDRIVE",
+            "PIPELINE_DEALS",
+            "MICROSOFT_TEAMS",
+            "MICROSOFT_DYNAMICS_CRM",
+            "SHAREPOINT",
+            "HUBSPOT",
+            "SLACK",
+            "LOOKUP_PROJECT"
+          ]
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "IntakeExternalResponseListVO": {
+      "type": "object",
+      "properties": {
+        "intakes": {
+          "type": "array",
+          "xml": {
+            "wrapped": true
+          },
+          "items": {
+            "$ref": "#/definitions/IntakeExternalResponseVO"
+          }
+        },
+        "totalResultsCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "endIndex": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "IntakeExternalResponseVO": {
+      "type": "object",
+      "required": [
+        "dueDate",
+        "name",
+        "primaryContact",
+        "projectType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string",
+          "example": "TestEntity",
+          "description": "Name"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "example": "Authorization and Authentication Questionnaire",
+          "description": "A high level description/notes that explains about the entity(project/intake)"
+        },
+        "clientName": {
+          "type": "string",
+          "example": "Microsoft Corporation",
+          "description": "Name of the client "
+        },
+        "clientAddress1": {
+          "type": "string",
+          "example": "115 2nd Street",
+          "description": "Address1 of the client "
+        },
+        "clientAddress2": {
+          "type": "string",
+          "example": "New york",
+          "description": "Address2 of the client "
+        },
+        "clientPhone": {
+          "type": "string",
+          "example": "999-859-896",
+          "description": "Contact number of the client "
+        },
+        "clientEmail": {
+          "type": "string",
+          "example": "test@client.com",
+          "description": "Email Address of the client "
+        },
+        "dealSize": {
+          "type": "number",
+          "format": "double",
+          "example": 123456.0,
+          "description": "Value of the deal"
+        },
+        "primaryContact": {
+          "type": "string",
+          "example": "johnwick@abc.com",
+          "description": "Primary contact of the entity(project/intake). The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.The contact should belong to the same business unit if the business unit field of this project/intake has values "
+        },
+        "additionalContacts": {
+          "type": "array",
+          "description": "List of users(email addresses) to be associated. The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.\"\r\n\t\t\t+ \"The contact should belong to the same business unit if the business unit field has values ",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectType": {
+          "type": "string",
+          "example": "RFP",
+          "description": "Type of the entity (project/intake) from the list of various types configured in the organization settings. Allowed values can be referred from, \"\r\n\t\t\t+ \"Organization settings->Project->Type"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2020-05-07 18:00:00 +05:30",
+          "description": "Due data of the entity (project/intake) to be completed. It should be a future date with format, yyyy-MM-dd HH:mm:ss XXX"
+        },
+        "category": {
+          "type": "array",
+          "description": "Category of the entity",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teamMemberList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "crmDetails": {
+          "$ref": "#/definitions/CRMDetails"
+        },
+        "status": {
+          "type": "string"
+        },
+        "cancelReason": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "projectFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProjectFileVO"
+          }
+        },
+        "attachFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProjectFileVO"
+          }
+        }
+      }
+    },
+    "IntakeExternalRequestVO": {
+      "type": "object",
+      "required": [
+        "dueDate",
+        "name",
+        "primaryContact",
+        "projectType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string",
+          "example": "TestEntity",
+          "description": "Name"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "example": "Authorization and Authentication Questionnaire",
+          "description": "A high level description/notes that explains about the entity(project/intake)"
+        },
+        "clientName": {
+          "type": "string",
+          "example": "Microsoft Corporation",
+          "description": "Name of the client "
+        },
+        "clientAddress1": {
+          "type": "string",
+          "example": "115 2nd Street",
+          "description": "Address1 of the client "
+        },
+        "clientAddress2": {
+          "type": "string",
+          "example": "New york",
+          "description": "Address2 of the client "
+        },
+        "clientPhone": {
+          "type": "string",
+          "example": "999-859-896",
+          "description": "Contact number of the client "
+        },
+        "clientEmail": {
+          "type": "string",
+          "example": "test@client.com",
+          "description": "Email Address of the client "
+        },
+        "dealSize": {
+          "type": "number",
+          "format": "double",
+          "example": 123456.0,
+          "description": "Value of the deal"
+        },
+        "primaryContact": {
+          "type": "string",
+          "example": "johnwick@abc.com",
+          "description": "Primary contact of the entity(project/intake). The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.The contact should belong to the same business unit if the business unit field of this project/intake has values "
+        },
+        "additionalContacts": {
+          "type": "array",
+          "description": "List of users(email addresses) to be associated. The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.\"\r\n\t\t\t+ \"The contact should belong to the same business unit if the business unit field has values ",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectType": {
+          "type": "string",
+          "example": "RFP",
+          "description": "Type of the entity (project/intake) from the list of various types configured in the organization settings. Allowed values can be referred from, \"\r\n\t\t\t+ \"Organization settings->Project->Type"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2020-05-07 18:00:00 +05:30",
+          "description": "Due data of the entity (project/intake) to be completed. It should be a future date with format, yyyy-MM-dd HH:mm:ss XXX"
+        },
+        "category": {
+          "type": "array",
+          "description": "Category of the entity",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teamMemberList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "crmDetails": {
+          "$ref": "#/definitions/CRMDetails"
+        }
+      }
+    },
+    "BaseProjectExtVO": {
+      "type": "object",
+      "required": [
+        "dueDate",
+        "name",
+        "primaryContact",
+        "projectType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string",
+          "example": "TestEntity",
+          "description": "Name"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "example": "Authorization and Authentication Questionnaire",
+          "description": "A high level description/notes that explains about the entity(project/intake)"
+        },
+        "clientName": {
+          "type": "string",
+          "example": "Microsoft Corporation",
+          "description": "Name of the client "
+        },
+        "clientAddress1": {
+          "type": "string",
+          "example": "115 2nd Street",
+          "description": "Address1 of the client "
+        },
+        "clientAddress2": {
+          "type": "string",
+          "example": "New york",
+          "description": "Address2 of the client "
+        },
+        "clientPhone": {
+          "type": "string",
+          "example": "999-859-896",
+          "description": "Contact number of the client "
+        },
+        "clientEmail": {
+          "type": "string",
+          "example": "test@client.com",
+          "description": "Email Address of the client "
+        },
+        "dealSize": {
+          "type": "number",
+          "format": "double",
+          "example": 123456.0,
+          "description": "Value of the deal"
+        },
+        "primaryContact": {
+          "type": "string",
+          "example": "johnwick@abc.com",
+          "description": "Primary contact of the entity(project/intake). The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.The contact should belong to the same business unit if the business unit field of this project/intake has values "
+        },
+        "additionalContacts": {
+          "type": "array",
+          "description": "List of users(email addresses) to be associated. The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.\"\r\n\t\t\t+ \"The contact should belong to the same business unit if the business unit field has values ",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectType": {
+          "type": "string",
+          "example": "RFP",
+          "description": "Type of the entity (project/intake) from the list of various types configured in the organization settings. Allowed values can be referred from, \"\r\n\t\t\t+ \"Organization settings->Project->Type"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2020-05-07 18:00:00 +05:30",
+          "description": "Due data of the entity (project/intake) to be completed. It should be a future date with format, yyyy-MM-dd HH:mm:ss XXX"
+        },
+        "category": {
+          "type": "array",
+          "description": "Category of the entity",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teamMemberList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "CheckListVO": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "isCompleted": {
+          "type": "boolean"
+        },
+        "completedDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "MilestoneSummaryVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "linkedId": {
+          "type": "string"
+        },
+        "linkedType": {
+          "type": "string",
+          "enum": [
+            "QUESTION"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "assignedToList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ASSIGNED",
+            "COMPLETED",
+            "CANCELED"
+          ]
+        },
+        "taskCalendarUrl": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "completedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedBy": {
+          "type": "string"
+        },
+        "checkList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CheckListVO"
+          }
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "progress": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ANSWER_LIBRARY_REVIEW",
+            "SECTION",
+            "PROJECT_TASK",
+            "SECTION_TEMPLATE_REVIEW",
+            "ANSWER_LIBRARY_MODERATION",
+            "DOCUMENT_LIBRARY_REVIEW",
+            "SECTION_AUTHOR_TASK",
+            "SECTION_REVIEW_TASK",
+            "LANGUAGE_REVIEW"
+          ]
+        }
+      }
+    },
+    "PackageRequestVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "requestDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "requestBy": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "ERROR",
+            "SIGN_IN_PROGRESS",
+            "SIGN_COMPLETED",
+            "CANCELED"
+          ]
+        },
+        "fileId": {
+          "type": "string"
+        },
+        "downloadAuthKey": {
+          "type": "string"
+        },
+        "exportType": {
+          "type": "string"
+        },
+        "packageName": {
+          "type": "string"
+        },
+        "signedFileId": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "levelStatus": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "PENDING",
+            "REVIEW_IN_PROGRESS",
+            "SIGN_IN_PROGRESS",
+            "DRAFT",
+            "VOIDED",
+            "DECLINED"
+          ]
+        },
+        "fromDocuments": {
+          "type": "boolean"
+        },
+        "module": {
+          "type": "string"
+        },
+        "moderationType": {
+          "type": "string"
+        },
+        "fileType": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "ProjectResponseVO": {
+      "type": "object",
+      "required": [
+        "dueDate",
+        "name",
+        "primaryContact",
+        "projectFormat",
+        "projectStage",
+        "projectType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string",
+          "example": "TestEntity",
+          "description": "Name"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "example": "Authorization and Authentication Questionnaire",
+          "description": "A high level description/notes that explains about the entity(project/intake)"
+        },
+        "clientName": {
+          "type": "string",
+          "example": "Microsoft Corporation",
+          "description": "Name of the client "
+        },
+        "clientAddress1": {
+          "type": "string",
+          "example": "115 2nd Street",
+          "description": "Address1 of the client "
+        },
+        "clientAddress2": {
+          "type": "string",
+          "example": "New york",
+          "description": "Address2 of the client "
+        },
+        "clientPhone": {
+          "type": "string",
+          "example": "999-859-896",
+          "description": "Contact number of the client "
+        },
+        "clientEmail": {
+          "type": "string",
+          "example": "test@client.com",
+          "description": "Email Address of the client "
+        },
+        "dealSize": {
+          "type": "number",
+          "format": "double",
+          "example": 123456.0,
+          "description": "Value of the deal"
+        },
+        "primaryContact": {
+          "type": "string",
+          "example": "johnwick@abc.com",
+          "description": "Primary contact of the entity(project/intake). The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.The contact should belong to the same business unit if the business unit field of this project/intake has values "
+        },
+        "additionalContacts": {
+          "type": "array",
+          "description": "List of users(email addresses) to be associated. The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.\"\r\n\t\t\t+ \"The contact should belong to the same business unit if the business unit field has values ",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectType": {
+          "type": "string",
+          "example": "RFP",
+          "description": "Type of the entity (project/intake) from the list of various types configured in the organization settings. Allowed values can be referred from, \"\r\n\t\t\t+ \"Organization settings->Project->Type"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2020-05-07 18:00:00 +05:30",
+          "description": "Due data of the entity (project/intake) to be completed. It should be a future date with format, yyyy-MM-dd HH:mm:ss XXX"
+        },
+        "category": {
+          "type": "array",
+          "description": "Category of the entity",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teamMemberList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectFormat": {
+          "type": "string",
+          "example": "QUESTION_AND_ANSWER",
+          "description": "Format of the project. It can be either QUESTION_AND_ANSWER or DESCRIPTIVE",
+          "enum": [
+            "QUESTION_AND_ANSWER",
+            "DESCRIPTIVE"
+          ]
+        },
+        "projectStage": {
+          "type": "string",
+          "example": "Submitted",
+          "description": "Stage of the project from the list of stages configured in the organization settings. Allowed values can be referred from, Organization settings->Project->Stage"
+        },
+        "respondedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string"
+        },
+        "percentage": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sectionCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "totalQuestionCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "totalAnsweredCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "deletedOnTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deletedBy": {
+          "type": "string"
+        },
+        "crmDetails": {
+          "$ref": "#/definitions/CRMDetails"
+        },
+        "projectFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProjectFileVO"
+          }
+        },
+        "packageRequests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PackageRequestVO"
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MilestoneSummaryVO"
+          }
+        },
+        "ownedByName": {
+          "type": "string"
+        },
+        "teamMembers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "archiveProjectId": {
+          "type": "string"
+        },
+        "archivedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "archivedBy": {
+          "type": "string"
+        }
+      }
+    },
+    "ProjectActivitiesList": {
+      "type": "object",
+      "properties": {
+        "activitiesList": {
+          "type": "array",
+          "xml": {
+            "name": "activities",
+            "wrapped": true
+          },
+          "items": {
+            "$ref": "#/definitions/ProjectActivityVO"
+          }
+        }
+      }
+    },
+    "ProjectActivityVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "performedBy": {
+          "type": "string"
+        },
+        "activityDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "oldValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "newValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "diffValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "editedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "PROJECT_CREATED",
+            "PROJECT_PACKAGE_PUBLISH_TO_SALESFORCE",
+            "PROJECT_PACKAGE_EDITED",
+            "PROJECT_INFO_CHANGED",
+            "PROJECT_OWNER_CHANGED",
+            "PROJECT_DUE_DATE_CHANGED",
+            "PROJECT_STATUS_CHANGED",
+            "PROJECT_PERCENTAGE_CHANGED",
+            "PROJECT_ADDITIONAL_PRIMARY_CONTACT_ADDED",
+            "PROJECT_ADDITIONAL_PRIMARY_CONTACT_REMOVED",
+            "PROJECT_TEAM_MEMBER_ADDED",
+            "PROJECT_TEAM_MEMBER_REMOVED",
+            "SECTION_ADDED",
+            "SECTION_INFO_CHANGED",
+            "SECTION_DUE_DATE_CHANGED",
+            "SECTION_REVIEW_DUE_DATE_CHANGED",
+            "SECTION_OWNER_CHANGED",
+            "SECTION_REVIEWER_CHANGED",
+            "SECTION_DELETED",
+            "SECTION_MOVED_TO_TRASH",
+            "SECTION_RESTORED_FROM_TRASH",
+            "SECTION_STATUS_CHANGED",
+            "SECTION_GUEST_UPDATED",
+            "SECTION_PRIVACY_UPDATED",
+            "FILE_IMPORTED",
+            "FILE_IMPORTED_CONFIG_BACKUP",
+            "FILE_IMPORTED_CONFIG_REVERTED",
+            "FILE_ADDED",
+            "FILE_EDITED",
+            "FILE_DELETED",
+            "TOPIC_CREATED",
+            "TOPIC_DELETED",
+            "TOPIC_EDITED",
+            "PROJECT_PACKAGE_REQUESTED",
+            "PROJECT_PACKAGE_REQUEST_COMPLETED",
+            "PROJECT_PACKAGE_REQUEST_DELETED",
+            "PROJECT_PACKAGE_REQUEST_DOWNLOADED",
+            "MILESTONE_ADDED",
+            "MILESTONE_INFO_CHANGED",
+            "MILESTONE_DUE_DATE_CHANGED",
+            "MILESTONE_OWNER_CHANGED",
+            "MILESTONE_DELETED",
+            "MILESTONE_STATUS_CHANGED",
+            "QUESTION_DELETED",
+            "DESCRIPTION_DELETED",
+            "COST_CREATED",
+            "COST_DELETED",
+            "COST_EDITED",
+            "SETTINGS_CHANGED",
+            "VENDOR_ADDED",
+            "VENDOR_REMOVED",
+            "PROJECT_PUBLISHED",
+            "PROJECT_PUBLISH_CONTENT_EDITED",
+            "VENDOR_MILESTONE_ADDED",
+            "VENDOR_MILESTONE_EDITED",
+            "VENDOR_MILESTONE_DELETED",
+            "MERGE_TAG_ADDED",
+            "MERGE_TAG_EDITED",
+            "MERGE_TAG_DELETED",
+            "SECTION_GROUP_ADDED",
+            "DOCUMENT_SETTINGS_EDITED",
+            "SECTION_DOCUMENT_SETTINGS_UPDATED",
+            "PROJECT_STAGE_EDITED",
+            "SECTION_REVIEW_COMPLETED",
+            "SECTION_AUTHOR_COMPLETED",
+            "SECTION_REVIEW_WORKFLOW_CHANGED",
+            "TIMER_STARTED",
+            "TIMER_ADDED",
+            "TIMER_EDITED",
+            "TIMER_DELETED",
+            "TIMER_ENDED",
+            "PROJECT_CLONED",
+            "PROJECT_GUEST_SHARED",
+            "PROJECT_GUEST_REMOVED",
+            "PROJECT_GUEST_VIEWED",
+            "EXPORT_RESPONSES_DOWNLOAD",
+            "CRM_ASSOCIATION_CHANGED",
+            "EMAIL_QUEUE_DELETED",
+            "COMMENT_ADDED",
+            "COMMENT_EDITED",
+            "COMMENT_DELETED",
+            "PROJECT_NOTES_CREATED",
+            "PROJECT_NOTES_DELETED",
+            "PROJECT_NOTES_EDITED",
+            "FILE_CONVERTED",
+            "E_SIGNATURE_FIELD_CREATED",
+            "E_SIGNATURE_FIELD_EDITED",
+            "E_SIGNATURE_FIELD_DELETED",
+            "FILE_VOIDED",
+            "FILE_DECLINED",
+            "FILE_SHARED",
+            "FILE_ACCEPTED",
+            "FILE_APPROVED",
+            "FILE_DOWNLOADED",
+            "AUDIT_LOGS_DOWNLOADED",
+            "FILE_UPDATED",
+            "ISSUE_LINKED",
+            "ISSUE_UNLINKED",
+            "PROJECT_MARKED_OFFLINE",
+            "PROJECT_MARKED_ONLINE",
+            "IMPORT_FILE_TRANSLATION_ACKNOWLEDGED",
+            "EXPORT_FILE_TRANSLATION_ACKNOWLEDGED"
+          ]
+        },
+        "entityId": {
+          "type": "string"
+        },
+        "entityData": {
+          "type": "object"
+        },
+        "projectEntity": {
+          "type": "string",
+          "enum": [
+            "PROJECT",
+            "TEAM",
+            "SECTIONS",
+            "TASKS",
+            "MESSAGES",
+            "FILES",
+            "DISCUSSIONS",
+            "QUESTION",
+            "COST",
+            "VENDOR",
+            "TAGS",
+            "TIMER",
+            "GUEST",
+            "PROJECT_NOTES",
+            "E_SIGNATURE",
+            "SECTION_DESCRIPTION",
+            "ISSUE_TRACKING"
+          ]
+        }
+      }
+    },
+    "QuestionActivitiesVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "performedBy": {
+          "type": "string"
+        },
+        "activityDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "oldValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "newValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "diffValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "editedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "sectionId": {
+          "type": "string"
+        },
+        "questionId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CREATED",
+            "ANSWER_COMPLETED",
+            "ANSWER_FLAGGED",
+            "ANSWER_FLAGGED_REMOVED",
+            "ANSWER_EDITED",
+            "FILE_ADDED",
+            "FILE_REMOVED",
+            "FILE_ATTACHED",
+            "FILE_EMBEDDED",
+            "TAGS_UPDATED",
+            "CLARIFICATION_ADDED",
+            "CLARIFICATION_REMOVED",
+            "CLARIFICATION_EDITED",
+            "ASSIGNED_TO_ADDED",
+            "ASSIGNED_TO_EDITED",
+            "QUESTION_DELETED",
+            "QUESTION_EDITED",
+            "ANSWER_TYPE_ADDED",
+            "ANSWER_TYPE_EDITED",
+            "ANSWER_TYPE_DELETED",
+            "QUESTION_TYPE_CHANGED",
+            "INDEX_FLAG_CHANGED",
+            "PRIVACY_SETTING_CHANGED",
+            "DESCRIPTION_CREATED",
+            "DESCRIPTION_DELETED",
+            "DESCRIPTION_EDITED",
+            "REVIEW_STATUS_CHANGED",
+            "COMMENT_ADDED",
+            "COMMENT_EDITED",
+            "COMMENT_DELETED",
+            "PROJECT_NOTES_ASSOCIATED",
+            "PROJECT_NOTES_DISSOCIATED",
+            "ISSUE_LINKED",
+            "ISSUE_UNLINKED"
+          ]
+        },
+        "answerLog": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "QuestionActivityExternalVOList": {
+      "type": "object",
+      "properties": {
+        "questionActivityVOList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/QuestionActivitiesVO"
+          }
+        }
+      }
+    },
+    "AnswerOptionsVO": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "standardResponse": {
+          "type": "string"
+        },
+        "answerColumn": {
+          "type": "string"
+        }
+      }
+    },
+    "AnswerVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "string"
+        },
+        "srcAnswer": {
+          "type": "string"
+        },
+        "answerText": {
+          "type": "string"
+        },
+        "rowNumber": {
+          "type": "string"
+        },
+        "columnName": {
+          "type": "string"
+        },
+        "answerType": {
+          "type": "string",
+          "enum": [
+            "TEXT",
+            "DATE",
+            "MULTISELECT",
+            "DROPDOWN",
+            "MULTI_COLUMN_DROPDOWN",
+            "CHECKBOX",
+            "RADIO",
+            "MULTI_COLUMN_RADIO",
+            "RICH_TEXT",
+            "LABEL",
+            "NONE"
+          ]
+        },
+        "answerOptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AnswerOptionsVO"
+          }
+        },
+        "answerHeader": {
+          "type": "string"
+        },
+        "answerTemplateName": {
+          "type": "string"
+        },
+        "answerTemplateId": {
+          "type": "string"
+        },
+        "templateId": {
+          "type": "string"
+        },
+        "maxType": {
+          "type": "string"
+        },
+        "translatedText": {
+          "type": "string"
+        },
+        "maxCharCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limitExceed": {
+          "type": "boolean"
+        },
+        "skipIndex": {
+          "type": "boolean"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "skipQuestionRowNumbers": {
+          "type": "string"
+        },
+        "textAnsValidation": {
+          "type": "string",
+          "enum": [
+            "NUMERIC",
+            "ALPHABETIC",
+            "ALPHA_NUMERIC"
+          ]
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "answeredBy": {
+          "type": "string"
+        },
+        "skipQuestionRowNumbersList": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "translatedAnswerMap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ProjectQuestionsExtVOList": {
+      "type": "object",
+      "properties": {
+        "questionsList": {
+          "type": "array",
+          "xml": {
+            "name": "questions",
+            "wrapped": true
+          },
+          "items": {
+            "$ref": "#/definitions/QuestionDetailsExternalVO"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "endIndex": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "QuestionAssignToVO": {
+      "type": "object",
+      "properties": {
+        "userRole": {
+          "type": "string"
+        },
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "comments": {
+          "type": "string"
+        },
+        "assignedBy": {
+          "type": "string"
+        },
+        "notifyAll": {
+          "type": "boolean"
+        },
+        "assignedDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "QuestionDetailsExternalVO": {
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string"
+        },
+        "alertText": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "sectionId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "NOT_ANSWERED",
+            "ANSWERED"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "QUESTION",
+            "CLARIFICATION"
+          ]
+        },
+        "ansLibUsedType": {
+          "type": "string",
+          "enum": [
+            "AUTO_RESPOND_RAN",
+            "AUTO_RESPOND_IDENTIFIED",
+            "AUTO_RESPOND",
+            "AUTO_RESPOND_EDITED",
+            "LIB_USED",
+            "LIB_EDITED",
+            "MANUAL"
+          ]
+        },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "QUESTION",
+            "DESCRIPTION"
+          ]
+        },
+        "question": {
+          "type": "string"
+        },
+        "autoResponded": {
+          "type": "boolean"
+        },
+        "starRating": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "helpText": {
+          "type": "boolean"
+        },
+        "collectionList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alOwners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approvers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AnswerVO"
+          }
+        },
+        "createTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "clarifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assignedTo": {
+          "$ref": "#/definitions/QuestionAssignToVO"
+        },
+        "authorList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewerList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewCompletedList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "alCustomReviewCycleInDays": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ProjectQuestionSearchExternalVO": {
+      "type": "object",
+      "properties": {
+        "searchTerm": {
+          "type": "string",
+          "description": "Returns all the questions that match the search term in the question.An empty search term returns all questions."
+        },
+        "sectionId": {
+          "type": "string",
+          "description": "Returns only the questions from a particular section if sectionId is provided."
+        },
+        "status": {
+          "type": "string",
+          "example": "ANSWERED",
+          "description": "Status of the Question.It can be either ANSWERED OR NOT_ANSWERED"
+        },
+        "flagList": {
+          "type": "array",
+          "description": "To filter the flagged questions by flag name.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flagSearchOption": {
+          "type": "string",
+          "description": "To filter the questions by flag. \"NOT-FLAGGED\" to filter the not flagged questions. \"FLAGGED\" to return the flagged question."
+        },
+        "tags": {
+          "type": "array",
+          "description": "List of tags associated with questions in the project.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authors": {
+          "type": "array",
+          "description": "List of email addresses who are authors of the questions in the project.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastUpdatedBy": {
+          "type": "array",
+          "description": "List of email addresses of the users who have updated the questions in the project.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "autoResponded": {
+          "type": "boolean",
+          "description": "Filters auto responded questions if true is given,false returns all questions."
+        }
+      }
+    },
+    "ProjectExtVOList": {
+      "type": "object",
+      "properties": {
+        "projects": {
+          "type": "array",
+          "xml": {
+            "wrapped": true
+          },
+          "items": {
+            "$ref": "#/definitions/ProjectResponseVO"
+          }
+        },
+        "totalResultsCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "endIndex": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ProjectSearchQueryExternalVO": {
+      "type": "object",
+      "required": [
+        "limit"
+      ],
+      "properties": {
+        "projectName": {
+          "type": "string",
+          "example": "Accounting",
+          "description": "Project Name. Regex search is allowed."
+        },
+        "projectStatus": {
+          "type": "array",
+          "description": "Status of the project. Accepted values -[IN_PROGRESS,RESPONDED,CANCELED,DELETED]",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "array",
+          "description": "Project Category.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stage": {
+          "type": "array",
+          "description": "Project Stage. Multiple stage names can be given.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clientName": {
+          "type": "string",
+          "example": "Microsoft corporation",
+          "description": "Name of the client."
+        },
+        "crmObjectType": {
+          "type": "string",
+          "example": "Opportunity",
+          "description": "CRM Type to which the project is associated. It can be one of these values - [Account, Lead, Opportunity ]"
+        },
+        "crmType": {
+          "type": "string",
+          "example": "SALESFORCE",
+          "description": "CRM to which the project is associated. It can be one of these values - [SALESFORCE, PIPEDRIVE, PIPELINE_DEALS,MICROSOFT_DYNAMICS_CRM, HUBSPOT ]"
+        },
+        "crmObjectId": {
+          "type": "string",
+          "example": "0067F00000DfZuEQAV",
+          "description": "CRM object id to which the project is associated."
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32",
+          "example": 25,
+          "description": "No of limited records to be displayed in the result. If the limit=-1, then only the total number of records(just the count) matched will be returned in the response."
+        }
+      }
+    },
+    "ProjectExternalDiscussionVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "entityId": {
+          "type": "string"
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CommentVO"
+          }
+        },
+        "follow": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "followersList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ExternalQuestionCommentVO": {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string"
+        },
+        "questionIdList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ProjectCostVO": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "sectionId": {
+          "type": "string"
+        },
+        "questionId": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "number",
+          "format": "double"
+        },
+        "effort": {
+          "type": "number",
+          "format": "double"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "modifiedBy": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ProjectCostVOList": {
+      "type": "object",
+      "properties": {
+        "projectCostList": {
+          "type": "array",
+          "xml": {
+            "wrapped": true
+          },
+          "items": {
+            "$ref": "#/definitions/ProjectCostVO"
+          }
+        }
+      }
+    },
+    "ProjectRequestVO": {
+      "type": "object",
+      "required": [
+        "dueDate",
+        "name",
+        "primaryContact",
+        "projectFormat",
+        "projectStage",
+        "projectType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string",
+          "example": "TestEntity",
+          "description": "Name"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "description": "Business unit name to be associated"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "example": "Authorization and Authentication Questionnaire",
+          "description": "A high level description/notes that explains about the entity(project/intake)"
+        },
+        "clientName": {
+          "type": "string",
+          "example": "Microsoft Corporation",
+          "description": "Name of the client "
+        },
+        "clientAddress1": {
+          "type": "string",
+          "example": "115 2nd Street",
+          "description": "Address1 of the client "
+        },
+        "clientAddress2": {
+          "type": "string",
+          "example": "New york",
+          "description": "Address2 of the client "
+        },
+        "clientPhone": {
+          "type": "string",
+          "example": "999-859-896",
+          "description": "Contact number of the client "
+        },
+        "clientEmail": {
+          "type": "string",
+          "example": "test@client.com",
+          "description": "Email Address of the client "
+        },
+        "dealSize": {
+          "type": "number",
+          "format": "double",
+          "example": 123456.0,
+          "description": "Value of the deal"
+        },
+        "primaryContact": {
+          "type": "string",
+          "example": "johnwick@abc.com",
+          "description": "Primary contact of the entity(project/intake). The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.The contact should belong to the same business unit if the business unit field of this project/intake has values "
+        },
+        "additionalContacts": {
+          "type": "array",
+          "description": "List of users(email addresses) to be associated. The user should be a SUPER_ADMIN or RFP_ADMIN or any role with PROJECT_PRIMARY_CONTACT additional role enabled.\"\r\n\t\t\t+ \"The contact should belong to the same business unit if the business unit field has values ",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectType": {
+          "type": "string",
+          "example": "RFP",
+          "description": "Type of the entity (project/intake) from the list of various types configured in the organization settings. Allowed values can be referred from, \"\r\n\t\t\t+ \"Organization settings->Project->Type"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2020-05-07 18:00:00 +05:30",
+          "description": "Due data of the entity (project/intake) to be completed. It should be a future date with format, yyyy-MM-dd HH:mm:ss XXX"
+        },
+        "category": {
+          "type": "array",
+          "description": "Category of the entity",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teamMemberList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectFormat": {
+          "type": "string",
+          "example": "QUESTION_AND_ANSWER",
+          "description": "Format of the project. It can be either QUESTION_AND_ANSWER or DESCRIPTIVE",
+          "enum": [
+            "QUESTION_AND_ANSWER",
+            "DESCRIPTIVE"
+          ]
+        },
+        "projectStage": {
+          "type": "string",
+          "example": "Submitted",
+          "description": "Stage of the project from the list of stages configured in the organization settings. Allowed values can be referred from, Organization settings->Project->Stage"
+        }
+      }
+    },
+    "TaskExternalRequestVO": {
+      "type": "object",
+      "required": [
+        "name",
+        "projectId"
+      ],
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "description": "ProjectId"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name"
+        },
+        "description": {
+          "type": "string"
+        },
+        "assignedToList": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checkList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CheckListVO"
+          }
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        }
+      }
+    },
+    "CustomReportExtSearchVO": {
+      "type": "object",
+      "required": [
+        "reportId"
+      ],
+      "properties": {
+        "reportId": {
+          "type": "string",
+          "description": "reportId"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32",
+          "example": 0,
+          "description": "Fetch the records starting from the specified value"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "example": 25,
+          "description": "A value that gets the specific number of records"
+        },
+        "filters": {
+          "type": "array",
+          "description": "List of Additional filters that can be applied to the given report",
+          "items": {
+            "$ref": "#/definitions/ReportFilterVO"
+          }
+        }
+      }
+    },
+    "ReportFilterVO": {
+      "type": "object",
+      "required": [
+        "column",
+        "fieldType"
+      ],
+      "properties": {
+        "column": {
+          "type": "string",
+          "example": "projects.stage",
+          "description": "Name of the column to be filtered"
+        },
+        "fieldType": {
+          "type": "string",
+          "example": "VARCHAR",
+          "description": "Data type of the column to be filtered"
+        },
+        "operator": {
+          "type": "string",
+          "example": "EQUALS",
+          "description": "Operator of the column to be filtered"
+        },
+        "value": {
+          "type": "array",
+          "description": "A value for the particular filter",
+          "items": {
+            "type": "string"
+          }
+        },
+        "durationValue": {
+          "type": "string",
+          "example": "ALL_TIME",
+          "description": "A value specifying the duration of the date type fields",
+          "enum": [
+            "ALL_TIME",
+            "TODAY_ALONE",
+            "LAST_DAY",
+            "LAST_WEEK",
+            "LAST_MONTH",
+            "CUSTOM",
+            "LAST_YEAR"
+          ]
+        },
+        "durationFormat": {
+          "type": "string",
+          "example": "MINUTES",
+          "description": "A format for duration in date fields",
+          "enum": [
+            "MINUTES",
+            "HOURS",
+            "DAYS",
+            "MONTHS"
+          ]
+        },
+        "startDate": {
+          "type": "string",
+          "example": "01-sep-2020",
+          "description": "A start value for the CUSTOM type date fields"
+        },
+        "endDate": {
+          "type": "string",
+          "example": "02-sep-2020",
+          "description": "A end value for the CUSTOM type date fields"
+        }
+      }
+    },
+    "UserVO": {
+      "type": "object",
+      "required": [
+        "userName"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastUpdateTs": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srcName": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "customFields": {
+          "type": "object",
+          "description": "Custom Fields. Use customField's mergeTag name as key and appropriate value. Custom field that are marked as required are mandatory.Please refer to the list of custom fields in the Organization settings for better clarity",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "primaryBU": {
+          "type": "string",
+          "example": "IndiaBU",
+          "description": "Business Unit Name to be associated. This is mandatory only if business unit is enabled for the company"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "firstName": {
+          "type": "string",
+          "example": "John",
+          "description": "First Name of the User."
+        },
+        "lastName": {
+          "type": "string",
+          "example": "Wick",
+          "description": "Last Name or Family Name of the User."
+        },
+        "userName": {
+          "type": "string",
+          "example": "johnwick@abc.com",
+          "description": "Email address of the User."
+        },
+        "userRole": {
+          "type": "string",
+          "example": "teamMember",
+          "description": "Role of the User. The role name should be one of the available roles in this particular company"
+        },
+        "timeZone": {
+          "type": "string",
+          "example": "America/Los_Angeles",
+          "description": "TimeZone of the User. It should be a TZ database name. Allowed values : https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.If not specified, company's default timezone would be set"
+        },
+        "language": {
+          "type": "string",
+          "example": "en",
+          "description": "Preferred Language of the User. Allowed values: [ISO 639-1 codes], reference : https://en.wikipedia.org/wiki/List_of_ISO_639-1_codesIf not specified, company's default language would be set"
+        },
+        "jobTitle": {
+          "type": "string",
+          "example": "Developer",
+          "description": "Job title of the User."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "example": "123-456-789",
+          "description": "Phone number of the User."
+        },
+        "location": {
+          "type": "string",
+          "example": "en_US",
+          "description": "Location of the User."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tag names of the user. A user can be assigned with multiple tags. Tags should be unique irrespective of CASE",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
