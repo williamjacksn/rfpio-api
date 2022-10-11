@@ -63,4 +63,4 @@ Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/ext/rfpioswagger.json?tags=User
+GET https://app.rfpio.com/rfpserver/ext/rfpioswagger.json
