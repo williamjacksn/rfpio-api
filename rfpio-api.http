@@ -1,4 +1,47 @@
-POST https://app.rfpio.com/rfpserver/ext/v1/projects
+###
+
+GET https://{{subdomain}}.rfpio.com/rfpserver/ext/rfpioswagger.json
+
+###
+
+POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/answer-lib/search
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+# to get the next page, use the value from 'nextCursorMark' in the request as 'cursor'
+
+{
+  "limit": 1,
+  "metadata": true
+}
+
+###
+
+POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/collections/list
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+###
+
+POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/content-lib/tags/create
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/content-lib/tags/list
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "limit": 0
+}
+
+###
+
+POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/projects
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -11,13 +54,13 @@ Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/ext/v1/projects/{{project-id}}/get-question-activities
+GET https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/projects/{{project-id}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/ext/v1/projects/{{project-id}}/activities?limit=500
+GET https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/projects/{{project-id}}/activities?limit=500
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -38,29 +81,12 @@ Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/ext/v1/projects/{{project-id}}
+GET https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/projects/{{project-id}}/get-question-activities
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 ###
 
-GET https://app.rfpio.com/rfpserver/ext/v1/users?limit=5
+GET https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/users?limit=5
 Authorization: Bearer {{token}}
 Content-Type: application/json
-
-###
-
-POST https://app.rfpio.com/rfpserver/ext/v1/answer-lib/search
-Authorization: Bearer {{token}}
-Content-Type: application/json
-
-# to get the next page, use the value from 'nextCursorMark' in the request as 'cursor'
-
-{
-  "limit": 1,
-  "metadata": true
-}
-
-###
-
-GET https://app.rfpio.com/rfpserver/ext/rfpioswagger.json
