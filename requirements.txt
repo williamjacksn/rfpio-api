@@ -18,7 +18,7 @@ notch==2022.1
     # via -r requirements.in
 psycopg2==2.9.5
     # via -r requirements.in
-pytz==2022.6
+pytz==2022.7
     # via apscheduler
 pytz-deprecation-shim==0.1.0.post0
     # via tzlocal
