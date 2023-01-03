@@ -121,6 +121,10 @@ def save_projects(projects, user_list=None):
 def get_projects(token):
     projects = []
     s = requests.Session()
+
+    rfpio_pod_name = os.getenv('RFPIO_POD_NAME', 'us-west-01')
+    s.cookies.set('pod_name', rfpio_pod_name)
+
     count_url = 'https://app.rfpio.com/rfpserver/projects/respond/get-count'
     projects_url = 'https://app.rfpio.com/rfpserver/projects/respond/get-filtered-projects'
     headers = {
@@ -134,17 +138,29 @@ def get_projects(token):
         payload = {
             'status': status,
             'limit': count,
-            'query': {'sortBy': 'due_date', 'sortingOrder': 1}
+            'query': {
+                'pageNumber': 1,
+                'sortBy': 'due_date',
+                'sortingOrder': 1,
+            },
         }
         log.debug(f'Attempt to get {count} projects with status {status}')
         resp = s.post(projects_url, headers=headers, json=payload)
-        projects.extend(resp.json()['projects'])
+        try:
+            resp.raise_for_status()
+            projects.extend(resp.json().get('projects'))
+        except requests.exceptions.HTTPError as e:
+            log.exception(e)
     return projects
 
 
 def get_users(token) -> dict:
     users = {}
     s = requests.Session()
+
+    rfpio_pod_name = os.getenv('RFPIO_POD_NAME', 'us-west-01')
+    s.cookies.set('pod_name', rfpio_pod_name)
+
     users_url = 'https://app.rfpio.com/rfpserver/load/user-load-details'
     headers = {
         'authorization': f'Bearer {token}'
