@@ -1,3 +1,9 @@
+GET https://app.rfpio.com/rfpserver/answer-lib/get-used-history?id={{qa-id}}
+Authorization: Bearer {{token}}
+Cookie: pod_name=us-west-01
+
+###
+
 GET https://app.rfpio.com/rfpserver/load/user-load-details
 Authorization: Bearer {{token}}
 Content-Type: application/json
