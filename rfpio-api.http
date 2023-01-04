@@ -4,6 +4,11 @@ GET https://{{subdomain}}.rfpio.com/rfpserver/ext/rfpioswagger.json
 
 ###
 
+GET https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/answer-lib/get/{{qa-id}}
+Authorization: Bearer {{token}}
+
+###
+
 POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/answer-lib/search
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -22,6 +27,17 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {}
+
+###
+
+POST https://{{subdomain}}.rfpio.com/rfpserver/ext/v1/company/activities
+Authorization: Bearer {{token}}
+Content-Type: application/json
+# "entityType": "ANSWER_LIBRARY",
+
+{
+  "activityType": "ANSWER_LIB_USED_BY_LINKED_CMP"
+}
 
 ###
 
