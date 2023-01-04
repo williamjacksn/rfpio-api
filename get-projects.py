@@ -20,7 +20,8 @@ def upsert_projects(cur, project_records):
             sf_opportunity_id, software_location, test_project_field, education_services_needed,
             list_of_products, ips_or_services_needed, num_sections, num_questions,
             num_not_answered, num_answer_library_used, num_manual, archived_date,
-            project_owner_name, internal_id, company_id, sections_in_scope, created_at
+            project_owner_name, internal_id, company_id, sections_in_scope, created_at,
+            archive_project_id
         ) values (
             %(project_id)s, %(project_name)s, %(client_name)s, %(status)s, %(project_type)s, %(stage)s,
             %(stage_comments)s, %(sf_opportunity_stage)s, %(project_value)s, %(created_date)s, %(due_date)s,
@@ -29,7 +30,8 @@ def upsert_projects(cur, project_records):
             %(sf_opportunity_id)s, %(software_location)s, %(test_project_field)s, %(education_services_needed)s,
             %(list_of_products)s, %(ips_or_services_needed)s, %(num_sections)s, %(num_questions)s,
             %(num_not_answered)s, %(num_answer_library_used)s, %(num_manual)s, %(archived_date)s,
-            %(project_owner_name)s, %(internal_id)s, %(company_id)s, %(sections_in_scope)s, %(created_at)s
+            %(project_owner_name)s, %(internal_id)s, %(company_id)s, %(sections_in_scope)s, %(created_at)s,
+            %(archive_project_id)s
         ) on conflict (project_id) do update set
             project_name = %(project_name)s, client_name = %(client_name)s, status = %(status)s,
             project_type = %(project_type)s, stage = %(stage)s, stage_comments = %(stage_comments)s,
@@ -46,7 +48,7 @@ def upsert_projects(cur, project_records):
             num_answer_library_used = %(num_answer_library_used)s, num_manual = %(num_manual)s,
             archived_date = %(archived_date)s, project_owner_name = %(project_owner_name)s,
             internal_id = %(internal_id)s, company_id = %(company_id)s, sections_in_scope = %(sections_in_scope)s,
-            created_at = %(created_at)s
+            created_at = %(created_at)s, archive_project_id = %(archive_project_id)s
     '''
     psycopg2.extras.execute_batch(cur, sql, project_records)
 
@@ -66,6 +68,7 @@ def save_projects(projects, user_list=None):
         created_at = created_at_aware.astimezone(datetime.timezone.utc)
         pd = {
             'additional_primary_contacts': ', '.join(p.get('additionalContacts', [])),
+            'archive_project_id': p.get('archiveProjectId'),
             'archived_date': p.get('archivedDate', '')[:10],
             'client_name': p.get('issuerName'),
             'company_id': p.get('companyId'),
