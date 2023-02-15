@@ -21,4 +21,4 @@ ENTRYPOINT ["/home/python/venv/bin/python"]
 CMD ["/home/python/rfpio-api/get-projects.py"]
 
 LABEL org.opencontainers.image.authors="William Jackson <wjackson@informatica.com>" \
-      org.opencontainers.image.source="https://github.com/informatica-na-presales-ops/rfpio-api"
+      org.opencontainers.image.source="https://bitb.informatica.com/projects/TS/repos/rfpio-api"
