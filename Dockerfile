@@ -9,8 +9,10 @@ RUN /usr/local/bin/python -m venv /home/python/venv
 COPY --chown=python:python requirements.txt /home/python/rfpio-api/requirements.txt
 RUN /home/python/venv/bin/pip install --no-cache-dir --requirement /home/python/rfpio-api/requirements.txt
 
-COPY --chown=python:python get-projects.py /home/python/rfpio-api/get-projects.py
+COPY --chown=python:python common.py /home/python/rfpio-api/common.py
 COPY --chown=python:python get-answers.py /home/python/rfpio-api/get-answers.py
+COPY --chown=python:python get-profiles.py /home/python/rfpio-api/get-profiles.py
+COPY --chown=python:python get-projects.py /home/python/rfpio-api/get-projects.py
 
 ENV PATH="/home/python/venv/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE="1" \
