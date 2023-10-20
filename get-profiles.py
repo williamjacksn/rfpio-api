@@ -59,9 +59,8 @@ def get_profiles():
     })
 
     url = 'https://app.rfpio.com/rfpserver/profiles/search'
-    limit = 100
     json_payload = {
-        'limit': limit,
+        'limit': 100,
         'status': [
             'ACTIVE',
             'DRAFT',
@@ -74,7 +73,7 @@ def get_profiles():
     response_data = response.json()
     log.debug(f'response keys: {response_data.keys()}')
     total = sum(response_data.get('filterCount', {}).values())
-    log.debug(f'API returned {total} records, limit was {limit}')
+    log.debug(f'API returned {total} records, limit is 100')
     for p in response_data.get('profiles', []):
         record = {
             'company_id': p.get('companyId'),
