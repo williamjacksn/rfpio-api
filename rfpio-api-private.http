@@ -50,6 +50,21 @@ Content-Type: application/json
   "value": "test-tag-new-name"
 }
 
+### list profiles
+POST https://app.rfpio.com/rfpserver/profiles/search
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Cookie: pod_name=us-west-01
+
+{
+  "status": [
+    "ACTIVE",
+    "DRAFT",
+    "IN_ACTIVE",
+    "TRASH"
+  ]
+}
+
 ###
 
 # delete a tag
