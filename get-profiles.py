@@ -45,7 +45,7 @@ def batch_upsert_profiles(cur, records):
             project_viewed_count = excluded.project_viewed_count, request_access = excluded.request_access,
             search_name = excluded.search_name, shared_count = excluded.shared_count, status = excluded.status,
             type = excluded.type, updated_at = excluded.updated_at, updated_by = excluded.updated_by,
-            viewed_count = excluded.viewed_count
+            viewed_count = excluded.viewed_count, _etl_synced = true
     '''
     psycopg2.extras.execute_batch(cur, sql, records)
 
