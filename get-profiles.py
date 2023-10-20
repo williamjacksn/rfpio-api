@@ -91,7 +91,7 @@ def get_profiles():
             'name': p.get('name'),
             'nda_access': p.get('ndaAccess'),
             'note_description': p.get('profileNotes', {}).get('description'),
-            'note_title': p.get('profilesNotes', {}.get('title')),
+            'note_title': p.get('profileNotes', {}).get('title'),
             'primary_bu': p.get('primaryBU'),
             'project_count': p.get('projectCount'),
             'project_viewed_count': p.get('projectViewedCount'),
