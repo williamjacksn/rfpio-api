@@ -1,18 +1,16 @@
+### answer-lib/get-used-history
 GET https://app.rfpio.com/rfpserver/answer-lib/get-used-history?id={{qa-id}}
 Authorization: Bearer {{token}}
 Cookie: pod_name=us-west-01
 
-###
-
+### load/user-load-details
 GET https://app.rfpio.com/rfpserver/load/user-load-details
 Authorization: Bearer {{token}}
 Content-Type: application/json
 Cookie: pod_name=us-west-01
 
-###
-
 ### create a new tag
-### returned data includes the new id
+# returned data includes the new id
 POST https://app.rfpio.com/rfpserver/master/create
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -26,15 +24,11 @@ Content-Type: application/json
   "sortingOrder": 1
 }
 
-###
-
 ### list all tags
 GET https://app.rfpio.com/rfpserver/master/get?type=AL_TAGS
 Authorization: Bearer {{token}}
 
-###
-
-# update a tag
+### update a tag
 # id, primaryBU, type, and value are required
 # if you don't include some properties (like color and needTimeTrack), they will be reset to defaults
 POST https://app.rfpio.com/rfpserver/master/edit
@@ -66,9 +60,7 @@ Cookie: pod_name=us-west-01
   ]
 }
 
-###
-
-# delete a tag
+### delete a tag
 # value can be any string
 POST https://app.rfpio.com/rfpserver/settings/delete-AL_TAGS
 Authorization: Bearer {{token}}
@@ -81,8 +73,7 @@ Content-Type: application/json
   "value": ""
 }
 
-###
-
+### projects/respond/get-count
 POST https://app.rfpio.com/rfpserver/projects/respond/get-count
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -90,15 +81,14 @@ Cookie: pod_name=us-west-01
 
 #{}
 
-###
-
+### projects/respond/get-filtered-projects
 POST https://app.rfpio.com/rfpserver/projects/respond/get-filtered-projects
 Authorization: Bearer {{token}}
 Content-Type: application/json
 Cookie: pod_name=us-west-01
 
 {
-  "status":  "ARCHIVED",
+  "status":  "IN_PROGRESS",
   "limit": 1,
   "query": {
     "pageNumber": 1,
