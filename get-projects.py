@@ -10,6 +10,24 @@ import sys
 log = notch.make_log('rfpio_api.get_projects')
 
 
+def _sync_cleanup(cur):
+    sql = '''
+        update rfpio_projects
+        set _deleted = true
+        where _synced is false
+    '''
+    cur.execute(sql)
+
+
+def _sync_prepare(cur):
+    sql = '''
+        update rfpio_projects
+        set _synced = false
+        where _synced is true
+    '''
+    cur.execute(sql)
+
+
 def upsert_projects(cur, project_records):
     sql = '''
         insert into rfpio_projects (
@@ -21,7 +39,7 @@ def upsert_projects(cur, project_records):
             list_of_products, ips_or_services_needed, num_sections, num_questions,
             num_not_answered, num_answer_library_used, num_manual, archived_date,
             project_owner_name, internal_id, company_id, sections_in_scope, created_at,
-            archive_project_id
+            archive_project_id, _synced, _deleted
         ) values (
             %(project_id)s, %(project_name)s, %(client_name)s, %(status)s, %(project_type)s, %(stage)s,
             %(stage_comments)s, %(sf_opportunity_stage)s, %(project_value)s, %(created_date)s, %(due_date)s,
@@ -31,24 +49,27 @@ def upsert_projects(cur, project_records):
             %(list_of_products)s, %(ips_or_services_needed)s, %(num_sections)s, %(num_questions)s,
             %(num_not_answered)s, %(num_answer_library_used)s, %(num_manual)s, %(archived_date)s,
             %(project_owner_name)s, %(internal_id)s, %(company_id)s, %(sections_in_scope)s, %(created_at)s,
-            %(archive_project_id)s
+            %(archive_project_id)s, true, false
         ) on conflict (project_id) do update set
-            project_name = %(project_name)s, client_name = %(client_name)s, status = %(status)s,
-            project_type = %(project_type)s, stage = %(stage)s, stage_comments = %(stage_comments)s,
-            sf_opportunity_stage = %(sf_opportunity_stage)s, project_value = %(project_value)s,
-            created_date = %(created_date)s, due_date = %(due_date)s, completed_date = %(completed_date)s,
-            last_updated_date = %(last_updated_date)s, project_owner = %(project_owner)s,
-            additional_primary_contacts = %(additional_primary_contacts)s, num_of_people = %(num_of_people)s,
-            requester_email = %(requester_email)s, signed_nda = %(signed_nda)s, region = %(region)s,
-            sf_account_id = %(sf_account_id)s, sf_opportunity_id = %(sf_opportunity_id)s,
-            software_location = %(software_location)s, test_project_field = %(test_project_field)s,
-            education_services_needed = %(education_services_needed)s, list_of_products = %(list_of_products)s,
-            ips_or_services_needed = %(ips_or_services_needed)s, num_sections = %(num_sections)s,
-            num_questions = %(num_questions)s, num_not_answered = %(num_not_answered)s,
-            num_answer_library_used = %(num_answer_library_used)s, num_manual = %(num_manual)s,
-            archived_date = %(archived_date)s, project_owner_name = %(project_owner_name)s,
-            internal_id = %(internal_id)s, company_id = %(company_id)s, sections_in_scope = %(sections_in_scope)s,
-            created_at = %(created_at)s, archive_project_id = %(archive_project_id)s
+            project_name = excluded.project_name, client_name = excluded.client_name, status = excluded.status,
+            project_type = excluded.project_type, stage = excluded.stage, stage_comments = excluded.stage_comments,
+            sf_opportunity_stage = excluded.sf_opportunity_stage, project_value = excluded.project_value,
+            created_date = excluded.created_date, due_date = excluded.due_date,
+            completed_date = excluded.completed_date, last_updated_date = excluded.last_updated_date,
+            project_owner = excluded.project_owner, additional_primary_contacts = excluded.additional_primary_contacts,
+            num_of_people = excluded.num_of_people, requester_email = excluded.requester_email,
+            signed_nda = excluded.signed_nda, region = excluded.region, sf_account_id = excluded.sf_account_id,
+            sf_opportunity_id = excluded.sf_opportunity_id, software_location = excluded.software_location,
+            test_project_field = excluded.test_project_field,
+            education_services_needed = excluded.education_services_needed,
+            list_of_products = excluded.list_of_products, ips_or_services_needed = excluded.ips_or_services_needed,
+            num_sections = excluded.num_sections, num_questions = excluded.num_questions,
+            num_not_answered = excluded.num_not_answered, num_answer_library_used = excluded.num_answer_library_used,
+            num_manual = excluded.num_manual, archived_date = excluded.archived_date,
+            project_owner_name = excluded.project_owner_name, internal_id = excluded.internal_id,
+            company_id = excluded.company_id, sections_in_scope = excluded.sections_in_scope,
+            created_at = excluded.created_at, archive_project_id = excluded.archive_project_id, _synced = true,
+            _deleted = false
     '''
     psycopg2.extras.execute_batch(cur, sql, project_records)
 
@@ -117,7 +138,9 @@ def save_projects(projects, user_list=None):
     with cnx:
         with cnx.cursor() as cur:
             log.info(f'Found {len(project_records)} project records')
+            _sync_prepare(cur)
             upsert_projects(cur, project_records)
+            _sync_cleanup(cur)
     cnx.close()
 
 
